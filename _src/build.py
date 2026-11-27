@@ -28,12 +28,14 @@ def load(name):
 
 
 OIL, INFL, PORTS, CFA, FUND, REPAIRS = (load(n) for n in ("oil", "inflation", "ports", "cfa_franc", "funding", "repairs"))
-MREP = load("macro_repairs")
+MREP = load("macro_repairs") + load("macro_world_repairs")
 NAV_MACRO = [("explorer", "Explorer"), ("economies", "Economies"), ("people", "People"), ("prices", "Prices"), ("markets", "Markets"),
              ("money", "Money"), ("jobs", "Jobs"), ("climate", "Climate")]
+NAV_WORLD = [("growth", "Growth"), ("trade", "Trade"), ("government", "Government"), ("living", "Living standards"), ("work", "Work"),
+             ("rates", "Rates"), ("warming", "Warming")]
 NAV_TOPICS = [("oil", "Oil"), ("inflation", "Inflation"), ("ports", "Ports"), ("cfa-franc", "CFA franc"),
-              ("funding", "Funding public goods"), ("crypto-strategies", "Crypto strategies"), ("data", "About the data")]
-NAV = NAV_MACRO + NAV_TOPICS
+              ("funding", "Funding public goods"), ("crypto-strategies", "Crypto strategies"), ("world", "More data"), ("data", "About the data")]
+NAV = NAV_MACRO + NAV_WORLD + NAV_TOPICS
 
 
 WIDER = lambda: ""  # set in main(): the landing's block of wider-economy pages (needs macro_pages)
@@ -634,6 +636,7 @@ def page_crypto():
 
 
 def page_data():
+    import macro_pages, world_pages
     by = {}
     for r in REPAIRS + MREP:
         by.setdefault(r["dataset"], []).append(r["repair"])
@@ -645,11 +648,18 @@ def page_data():
             ("funding", "Funding and crypto strategies", "funding.json", "Nine funding mechanisms, quadratic funding, and eight crypto allocation strategies, as written in the inherited files."),
             ("countries", "Countries: GDP, people, prices, carbon", "macro_countries.json", MACRO_DESC["countries"]),
             ("markets", "Markets and US data", "macro_markets.json", MACRO_DESC["markets"]),
+            ("world", "Society, work and public finance: World Bank indicators", "macro_world.json", f"{len(world_pages.IND)} World Bank World Development Indicators for {len(macro_pages.COUNTRIES)} countries and {len(world_pages.WA)} regions and groups (real growth, PPP output, trade, current account, foreign investment, debt, tax, military spending, life expectancy, fertility, child mortality, Gini, poverty, electricity, internet, literacy, unemployment, participation, sector shares), each with the World Bank's own metadata and source organisation; plus US 10-year yields (Federal Reserve), US house prices (S&P CoreLogic Case-Shiller), global temperature (NASA GISTEMP, NOAA) and sea level (EPA, CSIRO). Licences: CC-BY-4.0 and PDDL."),
+            ("growth", "Growth", None, "Real GDP growth and output per person at purchasing power parity."),
+            ("trade", "Trade", None, "Trade openness, current account and foreign direct investment."),
+            ("government", "Government", None, "Military spending, tax revenue and central government debt."),
+            ("living", "Living standards", None, "Life expectancy, child mortality, fertility, inequality, poverty, electricity and internet."),
+            ("work", "Work", None, "Unemployment, youth unemployment, participation and sector shares."),
+            ("rates", "Rates and housing", None, "US 10-year yields, real yields and house prices."),
             ("money", "Exchange rates", None, MACRO_DESC["money"]),
             ("climate", "Climate series", None, MACRO_DESC["climate"]),
             ("price_prediction", "Price prediction", None, "A script, not data.")]
     items = "".join(f"""<section aria-labelledby="{k.replace('_', '-')}"><h2 id="{k.replace('_', '-')}">{t}</h2><p>{d}</p>
-      {f'<p><a href="data/{f}">Download {f}</a></p>' if f else ""}{'<p><a href="data/macro_countries_long.csv">Download the same country data as one CSV, a row per country and year</a></p>' if k == "countries" else ""}
+      {f'<p><a href="data/{f}">Download {f}</a></p>' if f else ""}{'<p><a href="data/macro_countries_long.csv">Download the same country data as one CSV, a row per country and year</a></p>' if k == "countries" else ""}{'<p><a href="data/macro_world_long.csv">Download the indicators as one CSV, a row per country and year</a></p>' if k == "world" else ""}
       {'<h3>Repairs</h3><ul>' + "".join(f"<li>{e(x)}</li>" for x in by.get(k, [])) + "</ul>" if by.get(k) else ""}</section>""" for k, t, f, d in sets)
     ds = [{"@type": "Dataset", "name": f"MacroEconomics: {t}", "description": d, "license": "https://opensource.org/licenses/MIT",
            "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": DOMAIN + "data/" + f}}
@@ -715,15 +725,18 @@ def main():
     import macro_pages
     mp = macro_pages.make(sys.modules[__name__])
     WIDER, macro_desc = mp.pop("_wider"), mp.pop("_desc")
-    wider_pages = {n: f() for n, f in mp.items()}
+    import world_pages
+    wp = world_pages.make(sys.modules[__name__])
+    wider_pages = {n: f() for n, f in {**mp, **wp}.items()}
     pages = {"index": page_index(), "oil": page_oil(), "inflation": page_inflation(), "ports": page_ports(),
              "cfa-franc": page_cfa(), "funding": page_funding(), "crypto-strategies": page_crypto(), "data": page_data(), "404": page_404(), **wider_pages}
     for n, s in pages.items():
         (OUT / f"{n}.html").write_text(s, encoding="utf-8")
     (OUT / "data").mkdir(exist_ok=True)
-    for f in ("oil", "inflation", "ports", "cfa_franc", "funding", "repairs", "macro_countries", "macro_markets", "macro_repairs"):
+    for f in ("oil", "inflation", "ports", "cfa_franc", "funding", "repairs", "macro_countries", "macro_markets", "macro_repairs", "macro_world", "macro_world_repairs"):
         shutil.copy(SRC / "data" / f"{f}.json", OUT / "data" / f"{f}.json")
     (OUT / "data" / "macro_countries_long.csv").write_text(macro_pages.long_csv(), encoding="utf-8")
+    (OUT / "data" / "macro_world_long.csv").write_text(world_pages.long_csv(), encoding="utf-8")
     (OUT / "favicon.svg").write_text(FAVICON, encoding="utf-8")
     listed = [n for n in list(pages) if n != "404"]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

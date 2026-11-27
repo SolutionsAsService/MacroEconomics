@@ -24,6 +24,14 @@ Live at https://macroeconomics.shadw.app/ once deployed.
 | Money | `macro_markets.json` | 22 currencies against the US dollar since 2000 |
 | Jobs | `macro_markets.json` | US unemployment and participation since 1941 |
 | Climate | `macro_countries.json`, `macro_markets.json` | global fossil CO2 since 1750, Mauna Loa CO2, emissions against income, largest and per-person emitters |
+| More data | `macro_world.json` | the hub for the seven pages below, with the 25 World Bank indicators and who compiles each |
+| Growth | `macro_world.json` | world real GDP growth since 1961, fastest and slowest growers 2000 to 2019, GDP per person at purchasing power |
+| Trade | `macro_world.json` | trade as a share of GDP since 1970, the most open economies, current-account surpluses and deficits, foreign direct investment |
+| Government | `macro_world.json` | military spending since 1960, tax revenue, tax against income, central government debt |
+| Living standards | `macro_world.json` | life expectancy, child mortality, fertility, internet, electricity, Gini inequality, poverty |
+| Work | `macro_world.json` | unemployment, youth unemployment, women's and men's participation, sector shares, farming against income |
+| Rates | `macro_world.json` | the US 10-year yield since 1953, the real yield, US house prices before and after inflation |
+| Warming | `macro_world.json` | NASA's temperature anomaly since 1880, decade averages, sea level since 1880 |
 
 ## The data
 
@@ -35,17 +43,21 @@ The repository as it stood before this redesign is on the branch `legacy-2026-10
 
 The wider-economy pages use open datasets from the World Bank, US EIA, BLS, NOAA, the Federal Reserve, Robert Shiller, the Global Carbon Project and Our World in Data (via the Open Knowledge Foundation's `datasets` repositories). `_src/fetch_macro.py` downloads them unchanged into `_src/raw/macro/` (the 7.6 MB daily exchange-rate file is not committed; rerun the fetch to get it), and `_src/clean_macro.py` writes `_src/data/macro_countries.json` and `macro_markets.json`. It never fills a gap; every repair is on the About the data page. Each source keeps its own licence (CC-BY-4.0 or PDDL).
 
+The second wave uses 25 World Bank World Development Indicators through the public API (CC-BY-4.0; each indicator's own metadata, including the organisation that compiles it, is kept in `_src/raw/world/indicators.json`), plus four Open Knowledge Foundation datasets: US 10-year Treasury yields and Case-Shiller house prices (FRED), NASA GISTEMP temperature and the EPA's sea level (PDDL). `_src/fetch_world.py` downloads them (only empty observations and unused columns are dropped); `_src/clean_world.py` writes `_src/data/macro_world.json` and lists every decision in `macro_world_repairs.json`. No value is edited. Years in which fewer than 90% of the usual reporting countries have a figure are left out of world and group lines, because those aggregates are computed from the early reporters and can jump (world trade reads 56.7% of GDP in 2024 and 68.5% in 2025 with 138 countries instead of about 180).
+
 ## Building
 
 ```bash
 python _src/fetch_macro.py   # only to refresh the macro data; needs network
 python _src/clean.py
+python _src/fetch_world.py   # only to refresh the second wave; needs network
 python _src/clean_macro.py
+python _src/clean_world.py
 python _src/build.py
 python _src/check_figures.py
 ```
 
-`build.py` (Python 3, standard library only) writes the nine pages, sitemap, `robots.txt`, `llms.txt` and favicon into `site/`, draws every chart as inline SVG from the data, and fails on a broken link, a missing `#anchor`, a duplicate id or invalid JSON-LD. `_src/check_figures.py` recomputes every figure the pages print and compares it with the built HTML. `_src/og_card.py` (needs Pillow) draws the social card.
+`build.py` (Python 3, standard library only) writes the pages (25 at present), sitemap, `robots.txt`, `llms.txt` and favicon into `site/`, draws every chart as inline SVG from the data, and fails on a broken link, a missing `#anchor`, a duplicate id or invalid JSON-LD. `_src/check_figures.py` recomputes every figure the pages print and compares it with the built HTML. `_src/og_card.py` (needs Pillow) draws the social card.
 
 ## Deploying
 
@@ -54,5 +66,7 @@ Static. Root `vercel.json` (`outputDirectory: site`) and `site/vercel.json` (`ou
 `DESIGN-LOG.md` and `panel/` record the design run that produced the site.
 
 ## License
+
+Working rules for agents are in [CLAUDE.md](CLAUDE.md).
 
 MIT. See [LICENSE](LICENSE) and [CONTRIBUTING.md](CONTRIBUTING.md).

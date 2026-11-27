@@ -162,6 +162,65 @@ ly = max(fo)
 chk("climate: fossil CO2 bn t, latest", re.search(r"([\d.]+) billion tonnes in " + str(ly), cl).group(1), f"{fo[ly] * 3.664 / 1000:.1f}")
 chk("climate: times 1950", re.search(r"is ([\d.]+) times its 1950 level", cl).group(1), f"{fo[ly] / fo[1950]:.1f}")
 
+# ---- second wave (growth, trade, government, living, work, rates, warming), from the raw World Bank / FRED / NASA files
+RAWW = SRC / "raw" / "world"
+rw = lambda n: list(csv.DictReader(open(RAWW / n, encoding="utf-8")))
+popn = {}
+for r in rc("population.csv"):
+    if r["Country Code"] in iso and r["Value"] and int(r["Year"]) == py:
+        popn[r["Country Code"]] = float(r["Value"])
+wb = lambda key: [(r["code"], r["name"], int(r["year"]), float(r["value"])) for r in rw(f"wb_{key}.csv")]
+
+
+def newest(key, since, minpop=True):
+    best = {}
+    for code, name, y, v in wb(key):
+        if code in iso and y >= since and (not minpop or popn.get(code, 0) >= 1e6):
+            if code not in best or y > best[code][0]:
+                best[code] = (y, v, name)
+    return sorted(best.values(), key=lambda t: -t[1])
+
+
+def pages(name):
+    return re.sub(r"\s+", " ", text(name + ".html"))
+
+
+lv = pages("living")
+world = {y: v for c, n, y, v in wb("life") if c == "WLD"}
+chk("living: world life expectancy 1960 -> latest", re.search(r"rose from (\d+) to (\d+) years between 1960 and (\d{4})", lv).groups(), (f"{world[1960]:.0f}", f"{world[max(world)]:.0f}", str(max(world))))
+ly_ = max(y for c, n, y, v in wb("life") if c in iso)
+lr = sorted(((v, n) for c, n, y, v in wb("life") if c in iso and y == ly_), reverse=True)
+chk("living: highest life expectancy", re.search(r"A baby born in ([\w .,'-]+?) can expect (\d+) years", lv).groups(), (lr[0][1], f"{lr[0][0]:.0f}"))
+chk("living: lowest life expectancy", re.search(r"in ([\w .,'-]+?), (\d+)\s", lv.split("can expect")[1]).groups(), (lr[-1][1], f"{lr[-1][0]:.0f}"))
+ur = newest("unemp", 2015)
+wk = pages("work")
+chk("work: highest unemployment", tuple(x.strip() for x in re.search(r"([\w .,'-]+?) has the highest unemployment, (\d+)%", wk).groups()), (ur[0][2], f"{ur[0][1]:.0f}"))
+chk("work: lowest unemployment", re.search(r"the lowest, ([\d.]+)%", wk).group(1), f"{ur[-1][1]:.1f}")
+tr = newest("trade", 2015)
+td = pages("trade")
+chk("trade: most open", tuple(x.strip() for x in re.search(r"([\w .,'-]+?) trades (\d+)% of its GDP", td).groups()), (tr[0][2], f"{tr[0][1]:.0f}"))
+chk("trade: countries ranked", re.search(r"Each country's latest figure from 2015 on; (\d+) countries", td).group(1), len(tr))
+gw = {y: v for c, n, y, v in wb("growth") if c == "WLD" and y >= 1961}
+gr = pages("growth")
+neg = [y for y, v in sorted(gw.items()) if v < 0]
+chk("growth: negative world years", re.search(r"World output fell in ([\d ]+(?:and \d+)?),", gr).group(1).replace(" and ", ","), ",".join(map(str, neg)))
+gv = pages("government")
+mil = newest("mil", 2015)
+chk("government: highest military share", tuple(x.strip() for x in re.search(r"([\w .,'-]+?) spends (\d+)% of GDP on its military, the most of (\d+) countries", gv).groups()), (mil[0][2], f"{mil[0][1]:.0f}", str(len(mil))))
+tax = newest("tax", 2015)
+chk("government: highest tax share", tuple(x.strip() for x in re.search(r"([\w .,'-]+?) collects (\d+)% of GDP in tax", gv).groups()), (tax[0][2], f"{tax[0][1]:.0f}"))
+tp = {r["Year"]: float(r["Mean"]) for r in rw("temp_annual.csv") if r["Source"] == "GISTEMP"}
+wm = max(tp, key=tp.get)
+wmx = pages("warming")
+chk("warming: warmest year", re.search(r"(\d{4}) is the warmest year in NASA's record, ([+-][\d.]+)", wmx).groups(), (wm, f"{tp[wm]:+.2f}"))
+y10 = {r["Date"][:7]: float(r["Rate"]) for r in rw("us10y_monthly.csv") if r["Rate"]}
+pkm = max(y10, key=y10.get)
+rt = pages("rates")
+MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+chk("rates: 10-year peak", re.search(r"peaked at ([\d.]+)% in (\w{3} \d{4})", rt).groups(), (f"{y10[pkm]:.1f}", f"{MON[int(pkm[5:]) - 1]} {pkm[:4]}"))
+hub = pages("world")
+chk("world hub: indicators listed", len(set(re.findall(r"\b[A-Z]{2}\.[A-Z0-9]{3,4}(?:\.[A-Z0-9]+)+\b", hub))), len(json.load(open(RAWW / "indicators.json"))))
+
 for r in rows:
     print(" | ".join(r))
 bad = sum(r[3] != "match" for r in rows)

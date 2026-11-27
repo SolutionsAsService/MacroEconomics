@@ -227,17 +227,17 @@ def lines(series, aria, *, lfmt=None, yfmt=lambda v: f"{v:,.0f}", xfmt=lambda x:
     return f'<div class="dual">{"".join(out)}</div>{legend}'
 
 
-def scatter(points, aria, xlabel, ylabel, label_codes=()):
+def scatter(points, aria, xlabel, ylabel, label_codes=(), ylo=0):
     """points: dicts {x, y, code, name}. Log x. One wide chart that scales down."""
     W, H, L, R, T, B = 1000, 520, 80, 20, 16, 56
     xs = [p["x"] for p in points]
     ys = [p["y"] for p in points]
     lx0, lx1 = math.log10(min(xs)), math.log10(max(xs))
     ymax = max(ys)
-    yt = nice_ticks(0, ymax, 5)
+    yt = nice_ticks(ylo, ymax, 5)
     ymax = max(ymax, yt[-1])
     X = lambda v: L + (W - L - R) * (math.log10(v) - lx0) / (lx1 - lx0)
-    Y = lambda v: H - B - (H - T - B) * v / ymax
+    Y = lambda v: H - B - (H - T - B) * (v - ylo) / (ymax - ylo)
     parts = [f'<line class="axis" x1="{L}" x2="{W - R}" y1="{H - B}" y2="{H - B}"/>']
     for t in yt:
         parts.append(f'<line class="grid" x1="{L}" x2="{W - R}" y1="{Y(t):.1f}" y2="{Y(t):.1f}"/><text class="tick-l" x="{L - 8}" y="{Y(t) + 5:.1f}" text-anchor="end">{t:g}</text>')
@@ -702,6 +702,14 @@ def make(B):
             ("jobs.html", "Jobs", f"{emp['unemployed_pct']:.1f}%", f"US unemployment in {emp['year']}, from a series that starts in 1941."),
             ("climate.html", "Climate", f"{ppm[max(ppm)]:.0f}", f"parts per million of CO2 in the air at Mauna Loa in {max(ppm)}; {e(co[0][0]['name'])} emits the most."),
         ]
+        import world_pages as wp_
+        lw = dict(wp_.pts("WLD", "life", 1960))
+        cards.append(("living.html", "Living standards", f"{lw[max(lw)]:.0f} yrs", f"world life expectancy in {max(lw)}, up from {lw[1960]:.0f} in 1960."))
+        tw = dict(wp_.pts("WLD", "trade", 1970))
+        cards.append(("trade.html", "Trade", f"{max(tw.values()):.0f}%", f"of world GDP was trade at the {max(tw, key=tw.get)} peak, up from {tw[1970]:.0f}% in 1970."))
+        tt = {int(k): v for k, v in wp_.WD["markets"]["temp"]["GISTEMP"].items()}
+        cards.append(("warming.html", "Warming", f"{max(tt.values()):+.2f} °C", f"against 1951–1980 in {max(tt, key=tt.get)}, the warmest year in NASA's record."))
+        cards.append(("world.html", "More data", f"{len(wp_.IND)}", "World Bank indicators on growth, trade, government, work and living standards, plus rates and warming."))
         items = "".join(f'<li><a class="tile" href="{h}"><span class="t-topic">{t}</span><span class="t-fig">{f}</span><span class="t-claim">{c}</span></a></li>' for h, t, f, c in cards)
         return f"""<section class="section wrap" aria-labelledby="wider-h">
   <h2 id="wider-h">The wider economy: {len(COUNTRIES)} countries, markets, money, jobs and climate</h2>

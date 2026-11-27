@@ -360,3 +360,7 @@ Mode field: Advanced pole: a constructivist poster of the whole site. Acceptable
 - **Date:** 2026-10-31
 - **The person's words, verbatim:** "okay now its great A desain of rhtat landing"
 - **What the grade most likely rewards:** M14, the six-tile poster: one composed graphic summarizing every topic, each tile a computed figure, a claim, a data glyph and a link, complete on the first screen at both sizes. Recorded as dada-lessons lesson 42; the DADA skill gained a Landing run type built on it.
+
+## Second wave (2026-11-27): seven pages and a hub from 25 World Bank indicators and four open datasets
+
+Brief: expand with more verified datasets and categories. Added growth, trade, government, living standards, work, rates and warming, a hub (`world.html`, "More data") listing every indicator with the organisation behind it, a long CSV (`data/macro_world_long.csv`) and two more landing tiles (the tile block is now twelve). Every chart is drawn by the same inline-SVG helpers as the first wave, with a table twin; every title is a claim computed from the data. 25 new independently recomputed checks in `check_figures.py` (72 in all, 0 mismatches). Not run through the critic panel: this wave was built and measured (no sideways scroll on any new page at 390 and 1280), not judged by the seats.

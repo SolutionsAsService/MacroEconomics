@@ -1,0 +1,252 @@
+{
+ "growth": {
+  "id": "NY.GDP.MKTP.KD.ZG",
+  "group": "growth",
+  "name": "GDP growth (annual %)",
+  "unit": "",
+  "source": "World Development Indicators",
+  "organisation": "Country official statistics, National Statistical Organizations and/or Central Banks; National Accounts data files, Organisation for Economic Co-operation and Development (OECD); Staff estimates, World Bank (WB)",
+  "note": "Gross domestic product is the total income earned through the production of goods and services in an economic territory during an accounting period. It can be measured in three different ways: using either the expenditure approach, the income approach, or the production approach. This indicator denotes the percentage change over each previous year of the constant price (base year 2015) series in United States dollars.",
+  "lastupdated": "2026-11-11"
+ },
+ "growth_pc": {
+  "id": "NY.GDP.PCAP.KD.ZG",
+  "group": "growth",
+  "name": "GDP per capita growth (annual %)",
+  "unit": "",
+  "source": "World Development Indicators",
+  "organisation": "Country official statistics, National Statistical Organizations and/or Central Banks; National Accounts data files, Organisation for Economic Co-operation and Development (OECD); Staff estimates, World Bank (WB)",
+  "note": "Gross domestic product is the total income earned through the production of goods and services in an economic territory during an accounting period. It can be measured in three different ways: using either the expenditure approach, the income approach, or the production approach. The core indicator has been divided by the general population to achieve a per capita estimate.This indicator denotes the percentage change over each previous year of the constant price (base year 2015) series in United States dollars.",
+  "lastupdated": "2026-11-11"
+ },
+ "gdp_ppp_pc": {
+  "id": "NY.GDP.PCAP.PP.CD",
+  "group": "growth",
+  "name": "GDP per capita, PPP (current international $)",
+  "unit": "",
+  "source": "World Development Indicators",
+  "organisation": "International Comparison Program (ICP), World Bank (WB), uri: https://www.worldbank.org/en/programs/icp/data, note: This information is for ICP’s PPPs utilized in WDI, publisher: International Comparison Program (ICP), date accessed: May 30, 2024, date published: May 30, 2024; The Eurostat PPP Programme, Eurostat (ESTAT), uri: https://ec.europa.eu/eurostat/databrowser/explore/all/all_themes, publisher: Eurostat; The OECD PPP Programme, Organisation for Economic Co-operation and Development (OECD), uri: https://data-explorer.oecd.org/, publisher: OECD; Staff estimates, World Bank (WB); National Accounts data files, Organisation for Economic Co-operation and Development (OECD); World Economic Outlook database, International Monetary Fund (IMF)",
+  "note": "This indicator provides values for gross domestic product (GDP) per person expressed in current international dollars, converted by purchasing power parities (PPPs). PPPs account for the different price levels across countries and thus PPP-based comparisons of economic output are more appropriate for comparing the output of economies and the average material well-being of their inhabitants than exchange-rate based comparisons. Gross domestic product is the total income earned through the production of goods and services in an economic territory during an accounting period. It can be measured in three different ways: using either the expenditure approach, the income approach, or the production approach. This series has been linked to produce a consistent time series to counteract breaks in series over time due to changes in base years, source data and methodologies. Thus, it may not be comparable with other national accounts series in the database for historical years. The core indicator has been divided by the general population to achieve a per capita estimate. This indicator is expressed in current prices, meaning no adjustment has been made to account for price changes over time. The PPP conversion factor is a currency conversion factor and a spatial price deflator. PPPs convert different currencies to a common currency and, in the process of conversion, equalize their purchasing power by eliminating the differences in price levels between countries, thereby allowing volume or output comparisons of GDP and its expenditure components.",
+  "lastupdated": "2026-11-11"
+ },
+ "trade": {
+  "id": "NE.TRD.GNFS.ZS",
+  "group": "trade",
+  "name": "Trade (% of GDP)",
+  "unit": "",
+  "source": "World Development Indicators",
+  "organisation": "Country official statistics, National Statistical Organizations and/or Central Banks; National Accounts data files, Organisation for Economic Co-operation and Development (OECD); Staff estimates, World Bank (WB)",
+  "note": "Trade is the sum of exports and imports of goods and services. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+  "lastupdated": "2026-11-11"
+ },
+ "cab": {
+  "id": "BN.CAB.XOKA.GD.ZS",
+  "group": "trade",
+  "name": "Current account balance (% of GDP)",
+  "unit": "",
+  "source": "World Development Indicators",
+  "organisation": "Balance of Payments Statistics Yearbook and data files, International Monetary Fund (IMF); World Development Indicators Database, World Bank (WB); National Accounts data files, Organisation for Economic Co-operation and Development (OECD)",
+  "note": "Balance of current transactions (transactions in goods and services, earned income and transfer income) between residents and non-residents. The term current account balance is used in the external accounts and is expressed from the perspective of resident units. The term current external balance is used in the national accounts and is expressed from the perspective of the non-resident units, and therefore with the opposite sign. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+  "lastupdated": "2026-11-11"
+ },
+ "fdi": {
+  "id": "BX.KLT.DINV.WD.GD.ZS",
+  "group": "trade",
+  "name": "Foreign direct investment, net inflows (% of GDP)",
+  "unit": "",
+  "source": "World Development Indicators",
+  "organisation": "International Financial Statistics and Balance of Payments databases, International Monetary Fund (IMF); International Debt Statistics, World Bank (WB); World Bank GDP estimates, World Bank (WB); OECD GDP estimates, Organisation for Economic Co-operation and Development (OECD)",
+  "note": "Foreign direct investment is the net inflows of investment to acquire a lasting management interest (10 percent or more of voting stock) in an enterprise operating in an economy other than that of the investor. It is the sum of equity capital, reinvestment of earnings, other long-term capital, and short-term capital as shown in the balance of payments. This series shows net inflows (new investment inflows less disinvestment) in the reporting economy from foreign investors, and is divided by GDP.",
+  "lastupdated": "2026-11-11"
+ },
+ "debt": {
+  "id": "GC.DOD.TOTL.GD.ZS",
+  "group": "government",
+  "name": "Central government debt, total (% of GDP)",
+  "unit": "",
+  "source": "World Development Indicators",
+  "organisation": "Government Finance Statistics Yearbook and data files, International Monetary Fund (IMF)",
+  "note": "Debt is the entire stock of direct government fixed-term contractual obligations to others outstanding on a particular date. It includes domestic and foreign liabilities such as currency and money deposits, securities other than shares, and loans. It is the gross amount of government liabilities reduced by the amount of equity and financial derivatives held by the government. Because debt is a stock rather than a flow, it is measured as of a given date, usually the last day of the fiscal year. Central government is the part of general government that includes all administrative departments of the national executive, legislative, and judicial functions, other central agencies and those non-market producers controlled by the central government, whose competence extends normally over the whole economic territory. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+  "lastupdated": "2026-11-11"
+ },
+ "tax": {
+  "id": "GC.TAX.TOTL.GD.ZS",
+  "group": "government",
+  "name": "Tax revenue (% of GDP)",
+  "unit": "",
+  "source": "World Development Indicators",
+  "organisation": "Government Finance Statistics Yearbook and data files, International Monetary Fund (IMF)",
+  "note": "Taxes are compulsory, unrequited payments, in cash or in kind, made by institutional units to government units. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+  "lastupdated": "2026-11-11"
+ },
+ "spend": {
+  "id": "GC.XPN.TOTL.GD.ZS",
+  "group": "government",
+  "name": "Expense (% of GDP)",
+  "unit": "",
+  "source": "World Development Indicators",
+  "organisation": "Government Finance Statistics Yearbook and data files, International Monetary Fund (IMF); World Development Indicators, World Bank (WB); National Accounts data files, Organisation for Economic Co-operation and Development (OECD)",
+  "note": "Expense is a decrease in net worth resulting from a transaction. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+  "lastupdated": "2026-11-11"
+ },
+ "mil": {
+  "id": "MS.MIL.XPND.GD.ZS",
+  "group": "government",
+  "name": "Military expenditure (% of GDP)",
+  "unit": "",
+  "source": "World Development Indicators",
+  "organisation": "SIPRI Military Expenditure Database, Stockholm International Peace Research Institute (SIPRI), uri: https://www.sipri.org/databases",
+  "note": "Military expenditure by country as percentage of gross domestic product",
+  "lastupdated": "2026-11-11"
+ },
+ "life": {
+  "id": "SP.DYN.LE00.IN",
+  "group": "living",
+  "name": "Life expectancy at birth, total (years)",
+  "unit": "",
+  "source": "World Development Indicators",
+  "organisation": "World Population Prospects, United Nations (UN), uri: UN Population Division; Statistical databases and publications from national statistical offices, National Statistical Offices (NSOs), note: Derived from male and female life expectancy at birth from sources such as statistical databases and publications from national statistical offices.; Demographic Statistics, Eurostat (ESTAT), note: Derived from male and female life expectancy at birth from sources such as Eurostat: Demographic Statistics.",
+  "note": "Life expectancy at birth indicates the number of years a newborn infant would live if prevailing patterns of mortality at the time of its birth were to stay the same throughout its life.",
+  "lastupdated": "2026-11-11"
+ },
+ "fert": {
+  "id": "SP.DYN.TFRT.IN",
+  "group": "living",
+  "name": "Fertility rate, total (births per woman)",
+  "unit": "",
+  "source": "World Development Indicators",
+  "organisation": "World Population Prospects, United Nations (UN), publisher: UN Population Division; Statistical databases and publications from national statistical offices, National Statistical Offices (NSOs); Demographic Statistics, Eurostat (ESTAT)",
+  "note": "Total fertility rate represents the number of children that would be born to a woman if she were to live to the end of her childbearing years and bear children in accordance with age-specific fertility rates of the specified year.",
+  "lastupdated": "2026-11-11"
+ },
+ "u5": {
+  "id": "SH.DYN.MORT",
+  "group": "living",
+  "name": "Mortality rate, under-5 (per 1,000 live births)",
+  "unit": "",
+  "source": "World Development Indicators",
+  "organisation": "UN Inter-agency Group for Child Mortality Estimation, UN Children's Fund (UNICEF), uri: www.childmortality.org, publisher: UNICEF, WHO, World Bank, United Nations Population Division; World Health Organization (WHO), uri: www.childmortality.org, note: UN Inter-agency Group for Child Mortality Estimation; World Bank (WB), uri: www.childmortality.org, note: UN Inter-agency Group for Child Mortality Estimation; United Nations (UN), uri: www.childmortality.org, note: UN Inter-agency Group for Child Mortality Estimation, publisher: UN Population Division",
+  "note": "Under-five mortality rate is the probability per 1,000 that a newborn baby will die before reaching age five, if subject to age-specific mortality rates of the specified year.",
+  "lastupdated": "2026-11-11"
+ },
+ "gini": {
+  "id": "SI.POV.GINI",
+  "group": "living",
+  "name": "Gini index",
+  "unit": "",
+  "source": "World Development Indicators",
+  "organisation": "World Bank, Poverty and Inequality Platform. Data are based on primary household survey data obtained from government statistical agencies and World Bank country departments. Data for high-income economies are mostly from the Luxembourg Income Study database. For more information and methodology, please see http://pip.worldbank.org., World Bank (WB), uri: http://pip.worldbank.org, note: Data are based on primary household survey data obtained from government statistical agencies and World Bank country departments. Data for high-income economies are mostly from the Luxembourg Income Study database.",
+  "note": "Gini index measures the extent to which the distribution of income (or, in some cases, consumption expenditure) among individuals or households within an economy deviates from a perfectly equal distribution. A Lorenz curve plots the cumulative percentages of total income received against the cumulative number of recipients, starting with the poorest individual or household. The Gini index measures the area between the Lorenz curve and a hypothetical line of absolute equality, expressed as a percentage of the maximum area under the line. Thus a Gini index of 0 represents perfect equality, while an index of 100 implies perfect inequality.",
+  "lastupdated": "2026-11-11"
+ },
+ "poverty": {
+  "id": "SI.POV.DDAY",
+  "group": "living",
+  "name": "Poverty headcount ratio at $3.00 a day (2021 PPP) (% of population)",
+  "unit": "",
+  "source": "World Development Indicators",
+  "organisation": "World Bank, Poverty and Inequality Platform. Data are based on primary household survey data obtained from government statistical agencies and World Bank country departments. Data for high-income economies are mostly from the Luxembourg Income Study database. For more information and methodology, please see http://pip.worldbank.org., World Bank (WB), uri: http://pip.worldbank.org, note: Data are based on primary household survey data obtained from government statistical agencies and World Bank country departments. Data for high-income economies are mostly from the Luxembourg Income Study database.",
+  "note": "Poverty headcount ratio at $3.00 a day is the percentage of the population living on less than $3.00 a day at 2021 purchasing power adjusted prices. As a result of revisions in PPP exchange rates, poverty rates for individual countries cannot be compared with poverty rates reported in earlier editions.",
+  "lastupdated": "2026-11-11"
+ },
+ "elec": {
+  "id": "EG.ELC.ACCS.ZS",
+  "group": "living",
+  "name": "Access to electricity (% of population)",
+  "unit": "",
+  "source": "World Development Indicators",
+  "organisation": "SDG 7.1.1 Electrification Dataset, World Bank (WB), uri: https://trackingsdg7.esmap.org/downloads, note: Data is downloaded from ESMAP website. Data is released when a new Tracking SDG7 report is released., publisher: World Bank (WB), date accessed: 2024-05-16, date published: 2023",
+  "note": "Access to electricity is the percentage of population with access to electricity. Electrification data are collected from industry, national surveys and international sources.",
+  "lastupdated": "2026-11-11"
+ },
+ "net": {
+  "id": "IT.NET.USER.ZS",
+  "group": "living",
+  "name": "Individuals using the Internet (% of population)",
+  "unit": "",
+  "source": "World Development Indicators",
+  "organisation": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU), uri: https://datahub.itu.int/",
+  "note": "Internet users are individuals who have used the Internet (from any location) in the last 3 months. The Internet can be used via a computer, mobile phone, personal digital assistant, games machine, digital TV etc.",
+  "lastupdated": "2026-11-11"
+ },
+ "lit": {
+  "id": "SE.ADT.LITR.ZS",
+  "group": "living",
+  "name": "Literacy rate, adult total (% of people ages 15 and above)",
+  "unit": "",
+  "source": "World Development Indicators",
+  "organisation": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API. Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for Statistics (UIS), type: Excel (bulk file), date accessed: 2026-03-19, date published: 2026-02",
+  "note": "Adult literacy rate is the percentage of people ages 15 and above who can both read and write with understanding a short simple statement about their everyday life.",
+  "lastupdated": "2026-11-11"
+ },
+ "unemp": {
+  "id": "SL.UEM.TOTL.ZS",
+  "group": "work",
+  "name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+  "unit": "",
+  "source": "World Development Indicators",
+  "organisation": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+  "note": "Unemployment refers to the share of the labor force that is without work but available for and seeking employment.",
+  "lastupdated": "2026-11-11"
+ },
+ "youth": {
+  "id": "SL.UEM.1524.ZS",
+  "group": "work",
+  "name": "Unemployment, youth total (% of total labor force ages 15-24) (modeled ILO estimate)",
+  "unit": "",
+  "source": "World Development Indicators",
+  "organisation": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+  "note": "Youth unemployment refers to the share of the labor force ages 15-24 without work but available for and seeking employment.",
+  "lastupdated": "2026-11-11"
+ },
+ "fpart": {
+  "id": "SL.TLF.CACT.FE.ZS",
+  "group": "work",
+  "name": "Labor force participation rate, female (% of female population ages 15+) (modeled ILO estimate)",
+  "unit": "",
+  "source": "World Development Indicators",
+  "organisation": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+  "note": "The labor force participation rate is the labor force as a percent of the population ages 15 and older. The labor force is the sum of all persons of working age who are employed and those who are unemployed.",
+  "lastupdated": "2026-11-11"
+ },
+ "mpart": {
+  "id": "SL.TLF.CACT.MA.ZS",
+  "group": "work",
+  "name": "Labor force participation rate, male (% of male population ages 15+) (modeled ILO estimate)",
+  "unit": "",
+  "source": "World Development Indicators",
+  "organisation": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+  "note": "Labor force participation rate is the proportion of the population ages 15 and older that is economically active: all people who supply labor for the production of goods and services during a specified period.",
+  "lastupdated": "2026-11-11"
+ },
+ "agri": {
+  "id": "NV.AGR.TOTL.ZS",
+  "group": "work",
+  "name": "Agriculture, forestry, and fishing, value added (% of GDP)",
+  "unit": "",
+  "source": "World Development Indicators",
+  "organisation": "Country official statistics, National Statistical Organizations and/or Central Banks; National Accounts data files, Organisation for Economic Co-operation and Development (OECD); Staff estimates, World Bank (WB)",
+  "note": "Agriculture, forestry, and fishing corresponds to ISIC (Rev. 4) divisions 01-03 and includes the exploitation of vegetal and animal natural resources, comprising the activities of growing of crops, raising and breeding of animals, harvesting of timber and other plants, animals or animal products from a farm or their natural habitats.Value added is the contribution to the economy by a producer or an industry or an institutional sector, which is estimated by the total value of output produced and deducting the total value of intermediate consumption of goods and services used to produce that output. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period. Note: For VAB countries, gross value added at factor cost is used as the denominator.",
+  "lastupdated": "2026-11-11"
+ },
+ "ind": {
+  "id": "NV.IND.TOTL.ZS",
+  "group": "work",
+  "name": "Industry (including construction), value added (% of GDP)",
+  "unit": "",
+  "source": "World Development Indicators",
+  "organisation": "Country official statistics, National Statistical Offices (NSOs); National Accounts data files, Central Banks; Staff estimates, World Bank (WB)",
+  "note": "Industry (including construction) corresponds to ISIC (Rev.4) divisions 05-43. It is comprised of mining, manufacturing, construction, electricity, water, and gas industries. Value added is the contribution to the economy by a producer or an industry or an institutional sector, which is estimated by the total value of output produced and deducting the total value of intermediate consumption of goods and services used to produce that output. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+  "lastupdated": "2026-11-11"
+ },
+ "serv": {
+  "id": "NV.SRV.TOTL.ZS",
+  "group": "work",
+  "name": "Services, value added (% of GDP)",
+  "unit": "",
+  "source": "World Development Indicators",
+  "organisation": "Country official statistics, National Statistical Offices (NSOs); National Accounts data files, Central Banks; Staff estimates, World Bank (WB)",
+  "note": "Services industries correspond to ISIC (Rev. 4) divisions 45-99 and includes wholesale and retail trade, repair of motor vehicles, hotels and restaurants, transport, storage and communication, financial intermediation, real estate, renting and business activities, public administration and defence, compulsory social security, education, health and social work, other community, social and personal service activities, private households with employed persons, and extra-territorial organizations and bodies. Value added is the contribution to the economy by a producer or an industry or an institutional sector, which is estimated by the total value of output produced and deducting the total value of intermediate consumption of goods and services used to produce that output. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+  "lastupdated": "2026-11-11"
+ }
+}
