@@ -1,0 +1,179 @@
+{
+ "name": "US gambling revenue",
+ "repo": "us-gambling-revenue",
+ "page": "gambling",
+ "source": [
+  "Connecticut Department of Consumer Protection, Selected Online Casino Gaming Data (data.ct.gov)",
+  "Connecticut Department of Consumer Protection, Selected Online Sport Wagering Data (data.ct.gov)",
+  "Connecticut Department of Consumer Protection, Schedule of Selected Retail Sports Wagering Data (data.ct.gov)"
+ ],
+ "licence": "PDDL-1.0",
+ "licence_title": "Open Data Commons Public Domain Dedication and License 1.0",
+ "source_url": "https://github.com/datasets/us-gambling-revenue",
+ "raw_files": [
+  "us-gambling-revenue-annual-totals.csv",
+  "us-gambling-revenue-annual-by-state.csv",
+  "us-gambling-revenue-monthly-totals.csv",
+  "us-gambling-revenue-coverage.csv"
+ ],
+ "annual_rows": 24,
+ "state_rows": 261,
+ "monthly_rows": 318,
+ "coverage_rows": 40,
+ "first_year": 2018,
+ "last_year": 2025,
+ "verticals": [
+  "casino",
+  "igaming",
+  "sports"
+ ],
+ "by_vertical": {
+  "casino": [
+   {
+    "year": 2018,
+    "billions": 36.336,
+    "states": 15
+   },
+   {
+    "year": 2019,
+    "billions": 37.095,
+    "states": 15
+   },
+   {
+    "year": 2020,
+    "billions": 23.585,
+    "states": 15
+   },
+   {
+    "year": 2021,
+    "billions": 39.29,
+    "states": 15
+   },
+   {
+    "year": 2022,
+    "billions": 41.96,
+    "states": 16
+   },
+   {
+    "year": 2023,
+    "billions": 42.955,
+    "states": 16
+   },
+   {
+    "year": 2024,
+    "billions": 43.114,
+    "states": 16
+   },
+   {
+    "year": 2025,
+    "billions": 43.94,
+    "states": 16
+   }
+  ],
+  "igaming": [
+   {
+    "year": 2018,
+    "billions": 0.301,
+    "states": 2
+   },
+   {
+    "year": 2019,
+    "billions": 0.52,
+    "states": 3
+   },
+   {
+    "year": 2020,
+    "billions": 1.545,
+    "states": 3
+   },
+   {
+    "year": 2021,
+    "billions": 2.538,
+    "states": 4
+   },
+   {
+    "year": 2022,
+    "billions": 3.321,
+    "states": 4
+   },
+   {
+    "year": 2023,
+    "billions": 4.086,
+    "states": 4
+   },
+   {
+    "year": 2024,
+    "billions": 5.195,
+    "states": 5
+   },
+   {
+    "year": 2025,
+    "billions": 6.563,
+    "states": 5
+   }
+  ],
+  "sports": [
+   {
+    "year": 2018,
+    "billions": 0.427,
+    "states": 6
+   },
+   {
+    "year": 2019,
+    "billions": 0.897,
+    "states": 9
+   },
+   {
+    "year": 2020,
+    "billions": 1.339,
+    "states": 10
+   },
+   {
+    "year": 2021,
+    "billions": 3.044,
+    "states": 14
+   },
+   {
+    "year": 2022,
+    "billions": 5.396,
+    "states": 14
+   },
+   {
+    "year": 2023,
+    "billions": 8.769,
+    "states": 17
+   },
+   {
+    "year": 2024,
+    "billions": 10.734,
+    "states": 18
+   },
+   {
+    "year": 2025,
+    "billions": 13.123,
+    "states": 19
+   }
+  ]
+ },
+ "last_totals": [
+  [
+   "casino",
+   43.94,
+   16
+  ],
+  [
+   "igaming",
+   6.563,
+   5
+  ],
+  [
+   "sports",
+   13.123,
+   19
+  ]
+ ],
+ "last_total": 63.626,
+ "states": 19,
+ "states_reporting": 19,
+ "not": "Revenue is operator win as reported by state agencies, not household spending or tax receipts; only states that report a vertical are covered, and coverage changes by year."
+}

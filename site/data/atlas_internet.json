@@ -1,0 +1,968 @@
+{
+ "name": "Internet users by country",
+ "repo": "internet-users-by-country",
+ "page": "internet",
+ "source": [
+  "ITU Key ICT indicator aggregates, world and regions, November 2026 (xlsx, ITU DataHub, for Facts and Figures 2026)",
+  "ITU SDG indicator 17.8.1 workbook: individuals using the Internet by country (cross-check)",
+  "World Bank WDI API: IT.NET.USER.ZS Individuals using the Internet (% of population), from ITU"
+ ],
+ "licence": "ITU-Website-Terms-of-Use",
+ "licence_title": "ITU Website Terms of Use: \"download, copy and use content for personal, educational, or non-commercial purposes provided that you acknowledge the source\"",
+ "source_url": "https://github.com/datasets/internet-users-by-country",
+ "raw_files": [
+  "internet-users-by-country-adoption-by-country.csv",
+  "internet-users-by-country-latest.csv",
+  "internet-users-by-country-world-and-regions.csv"
+ ],
+ "adoption_rows": 5165,
+ "latest_rows": 214,
+ "regions_rows": 308,
+ "first_year": 2000,
+ "last_year": 2025,
+ "latest": [
+  [
+   "Korea, Dem. People's Rep.",
+   0.0
+  ],
+  [
+   "South Sudan",
+   6.671
+  ],
+  [
+   "Burundi",
+   8.596
+  ],
+  [
+   "Uganda",
+   8.94983
+  ],
+  [
+   "Chad",
+   12.6269
+  ],
+  [
+   "Central African Republic",
+   13.7825
+  ],
+  [
+   "Eritrea",
+   14.3494
+  ],
+  [
+   "Niger",
+   15.5576
+  ],
+  [
+   "Afghanistan",
+   16.095
+  ],
+  [
+   "Zambia",
+   17.101
+  ],
+  [
+   "Yemen, Rep.",
+   17.491
+  ],
+  [
+   "Turkmenistan",
+   17.9903
+  ],
+  [
+   "Sudan",
+   18.6
+  ],
+  [
+   "Madagascar",
+   18.6779
+  ],
+  [
+   "Papua New Guinea",
+   18.8116
+  ],
+  [
+   "Malawi",
+   18.9616
+  ],
+  [
+   "Congo, Dem. Rep.",
+   19.6735
+  ],
+  [
+   "Mozambique",
+   20.5273
+  ],
+  [
+   "Samoa",
+   21.2
+  ],
+  [
+   "Ethiopia",
+   21.9413
+  ],
+  [
+   "Vanuatu",
+   22.3514
+  ],
+  [
+   "Sierra Leone",
+   25.105
+  ],
+  [
+   "Somalia, Fed. Rep.",
+   27.9402
+  ],
+  [
+   "Burkina Faso",
+   28.2527
+  ],
+  [
+   "Solomon Islands",
+   29.0407
+  ],
+  [
+   "Guinea-Bissau",
+   29.7774
+  ],
+  [
+   "Tanzania",
+   31.1621
+  ],
+  [
+   "Rwanda",
+   31.7033
+  ],
+  [
+   "Liberia",
+   32.2336
+  ],
+  [
+   "Comoros",
+   32.5175
+  ],
+  [
+   "Guinea",
+   33.3047
+  ],
+  [
+   "Syrian Arab Republic",
+   33.77
+  ],
+  [
+   "Benin",
+   33.9838
+  ],
+  [
+   "Kenya",
+   34.9762
+  ],
+  [
+   "Timor-Leste",
+   35.042
+  ],
+  [
+   "Tuvalu",
+   35.2
+  ],
+  [
+   "Mali",
+   36.8015
+  ],
+  [
+   "Togo",
+   39.4832
+  ],
+  [
+   "Micronesia, Fed. Sts.",
+   39.5236
+  ],
+  [
+   "Angola",
+   40.7048
+  ],
+  [
+   "Nigeria",
+   41.2114
+  ],
+  [
+   "Cote d'Ivoire",
+   41.4322
+  ],
+  [
+   "Zimbabwe",
+   41.6428
+  ],
+  [
+   "Myanmar",
+   45.4477
+  ],
+  [
+   "Mauritania",
+   45.7794
+  ],
+  [
+   "Cameroon",
+   46.2588
+  ],
+  [
+   "Nepal",
+   46.3219
+  ],
+  [
+   "Congo, Rep.",
+   47.2516
+  ],
+  [
+   "Haiti",
+   47.8614
+  ],
+  [
+   "Gambia, The",
+   49.4943
+  ],
+  [
+   "Lesotho",
+   51.7966
+  ],
+  [
+   "Bangladesh",
+   53.4217
+  ],
+  [
+   "Sri Lanka",
+   54.59
+  ],
+  [
+   "Tajikistan",
+   55.7934
+  ],
+  [
+   "Pakistan",
+   57.253
+  ],
+  [
+   "Botswana",
+   57.4595
+  ],
+  [
+   "Honduras",
+   58.6227
+  ],
+  [
+   "Sao Tome and Principe",
+   59.1176
+  ],
+  [
+   "Senegal",
+   60.1178
+  ],
+  [
+   "Guatemala",
+   60.2214
+  ],
+  [
+   "Nicaragua",
+   61.3955
+  ],
+  [
+   "Equatorial Guinea",
+   63.2993
+  ],
+  [
+   "Eswatini",
+   63.4031
+  ],
+  [
+   "Virgin Islands (U.S.)",
+   64.3775
+  ],
+  [
+   "Namibia",
+   64.8746
+  ],
+  [
+   "Djibouti",
+   65.2989
+  ],
+  [
+   "Lao PDR",
+   65.5927
+  ],
+  [
+   "Marshall Islands",
+   65.9158
+  ],
+  [
+   "El Salvador",
+   66.4777
+  ],
+  [
+   "Philippines",
+   67.263
+  ],
+  [
+   "Tonga",
+   67.4417
+  ],
+  [
+   "Curacao",
+   68.1272
+  ],
+  [
+   "St. Lucia",
+   68.205
+  ],
+  [
+   "Cambodia",
+   68.4753
+  ],
+  [
+   "Gabon",
+   68.7209
+  ],
+  [
+   "Greenland",
+   69.4825
+  ],
+  [
+   "India",
+   70.0
+  ],
+  [
+   "Grenada",
+   70.1616
+  ],
+  [
+   "Barbados",
+   70.3647
+  ],
+  [
+   "Cuba",
+   70.477
+  ],
+  [
+   "Ghana",
+   72.1757
+  ],
+  [
+   "French Polynesia",
+   72.7039
+  ],
+  [
+   "Antigua and Barbuda",
+   72.7304
+  ],
+  [
+   "Panama",
+   72.7715
+  ],
+  [
+   "Indonesia",
+   72.7808
+  ],
+  [
+   "Mauritius",
+   73.3079
+  ],
+  [
+   "Egypt, Arab Rep.",
+   74.6484
+  ],
+  [
+   "Fiji",
+   74.7052
+  ],
+  [
+   "Cabo Verde",
+   74.7352
+  ],
+  [
+   "St. Vincent and the Grenadines",
+   76.1901
+  ],
+  [
+   "Tunisia",
+   76.5
+  ],
+  [
+   "Venezuela, RB",
+   76.6789
+  ],
+  [
+   "St. Kitts and Nevis",
+   76.884
+  ],
+  [
+   "Ecuador",
+   77.1727
+  ],
+  [
+   "Moldova",
+   77.3688
+  ],
+  [
+   "Algeria",
+   77.4178
+  ],
+  [
+   "British Virgin Islands",
+   77.7043
+  ],
+  [
+   "South Africa",
+   78.3576
+  ],
+  [
+   "Colombia",
+   79.3454
+  ],
+  [
+   "Bolivia",
+   79.7047
+  ],
+  [
+   "Belize",
+   80.0058
+  ],
+  [
+   "Guam",
+   80.5055
+  ],
+  [
+   "Lebanon",
+   80.634
+  ],
+  [
+   "Cayman Islands",
+   81.0677
+  ],
+  [
+   "Armenia",
+   81.3393
+  ],
+  [
+   "Iraq",
+   81.4745
+  ],
+  [
+   "Paraguay",
+   81.5781
+  ],
+  [
+   "Libya",
+   81.9545
+  ],
+  [
+   "Peru",
+   81.9571
+  ],
+  [
+   "New Caledonia",
+   82.0058
+  ],
+  [
+   "Dominica",
+   82.0469
+  ],
+  [
+   "Trinidad and Tobago",
+   82.1599
+  ],
+  [
+   "Bulgaria",
+   82.439
+  ],
+  [
+   "Ukraine",
+   82.4749
+  ],
+  [
+   "Guyana",
+   83.0008
+  ],
+  [
+   "Naoero",
+   83.0117
+  ],
+  [
+   "Mexico",
+   83.1223
+  ],
+  [
+   "Croatia",
+   83.6324
+  ],
+  [
+   "Georgia",
+   83.7986
+  ],
+  [
+   "Palau",
+   83.9255
+  ],
+  [
+   "Viet Nam",
+   84.15
+  ],
+  [
+   "Brazil",
+   84.4635
+  ],
+  [
+   "Mongolia",
+   85.1235
+  ],
+  [
+   "Maldives",
+   85.24
+  ],
+  [
+   "Iran, Islamic Rep.",
+   85.3404
+  ],
+  [
+   "Japan",
+   85.5415
+  ],
+  [
+   "Albania",
+   85.8639
+  ],
+  [
+   "Bosnia and Herzegovina",
+   86.1009
+  ],
+  [
+   "Greece",
+   86.2697
+  ],
+  [
+   "West Bank and Gaza",
+   86.6377
+  ],
+  [
+   "Costa Rica",
+   87.1702
+  ],
+  [
+   "Puerto Rico (US)",
+   87.2918
+  ],
+  [
+   "Suriname",
+   87.4
+  ],
+  [
+   "Czechia",
+   87.6878
+  ],
+  [
+   "Serbia",
+   87.6907
+  ],
+  [
+   "Seychelles",
+   87.818
+  ],
+  [
+   "Israel",
+   88.1824
+  ],
+  [
+   "Portugal",
+   88.487
+  ],
+  [
+   "Poland",
+   88.585
+  ],
+  [
+   "France",
+   88.6538
+  ],
+  [
+   "Montenegro",
+   88.8826
+  ],
+  [
+   "Lithuania",
+   89.1612
+  ],
+  [
+   "Italy",
+   89.2207
+  ],
+  [
+   "Kiribati",
+   89.4403
+  ],
+  [
+   "Kosovo",
+   89.443
+  ],
+  [
+   "Uzbekistan",
+   89.5055
+  ],
+  [
+   "Cyprus",
+   89.601
+  ],
+  [
+   "Argentina",
+   89.6672
+  ],
+  [
+   "Turkiye",
+   89.7702
+  ],
+  [
+   "Slovak Republic",
+   89.8251
+  ],
+  [
+   "Macao SAR, China",
+   89.8264
+  ],
+  [
+   "Jamaica",
+   90.1087
+  ],
+  [
+   "Slovenia",
+   90.7636
+  ],
+  [
+   "Azerbaijan",
+   90.8
+  ],
+  [
+   "Thailand",
+   90.8672
+  ],
+  [
+   "Dominican Republic",
+   91.0022
+  ],
+  [
+   "Morocco",
+   91.2
+  ],
+  [
+   "Bhutan",
+   91.2774
+  ],
+  [
+   "Romania",
+   91.2905
+  ],
+  [
+   "China",
+   91.6
+  ],
+  [
+   "Austria",
+   91.9257
+  ],
+  [
+   "Uruguay",
+   91.9911
+  ],
+  [
+   "Kyrgyz Republic",
+   92.0286
+  ],
+  [
+   "Estonia",
+   92.238
+  ],
+  [
+   "Bahamas, The",
+   92.4727
+  ],
+  [
+   "Latvia",
+   92.7076
+  ],
+  [
+   "North Macedonia",
+   93.1
+  ],
+  [
+   "Kazakhstan",
+   93.3917
+  ],
+  [
+   "Germany",
+   93.5
+  ],
+  [
+   "New Zealand",
+   93.5193
+  ],
+  [
+   "Finland",
+   93.7241
+  ],
+  [
+   "Hungary",
+   93.779
+  ],
+  [
+   "Malta",
+   93.8603
+  ],
+  [
+   "Belarus",
+   94.2618
+  ],
+  [
+   "Canada",
+   94.3533
+  ],
+  [
+   "Russian Federation",
+   94.365
+  ],
+  [
+   "Singapore",
+   94.3776
+  ],
+  [
+   "Andorra",
+   94.3976
+  ],
+  [
+   "Gibraltar",
+   94.4445
+  ],
+  [
+   "United States",
+   94.6938
+  ],
+  [
+   "Oman",
+   95.2517
+  ],
+  [
+   "United Kingdom",
+   95.4721
+  ],
+  [
+   "Chile",
+   95.5902
+  ],
+  [
+   "Jordan",
+   95.6224
+  ],
+  [
+   "Hong Kong SAR, China",
+   95.7554
+  ],
+  [
+   "Spain",
+   95.7575
+  ],
+  [
+   "Sweden",
+   95.7663
+  ],
+  [
+   "Belgium",
+   95.7758
+  ],
+  [
+   "Australia",
+   96.1314
+  ],
+  [
+   "Brunei Darussalam",
+   96.2983
+  ],
+  [
+   "Netherlands",
+   97.0068
+  ],
+  [
+   "Aruba",
+   97.17
+  ],
+  [
+   "Ireland",
+   97.1877
+  ],
+  [
+   "Switzerland",
+   97.321
+  ],
+  [
+   "San Marino",
+   97.3522
+  ],
+  [
+   "Faroe Islands",
+   97.582
+  ],
+  [
+   "Korea, Rep.",
+   97.8956
+  ],
+  [
+   "Malaysia",
+   98.0206
+  ],
+  [
+   "Qatar",
+   98.0854
+  ],
+  [
+   "Iceland",
+   98.2092
+  ],
+  [
+   "Liechtenstein",
+   98.2642
+  ],
+  [
+   "Bermuda",
+   98.37
+  ],
+  [
+   "Norway",
+   99.0
+  ],
+  [
+   "Monaco",
+   99.0449
+  ],
+  [
+   "Luxembourg",
+   99.129
+  ],
+  [
+   "Denmark",
+   99.7692
+  ],
+  [
+   "Bahrain",
+   100.0
+  ],
+  [
+   "Kuwait",
+   100.0
+  ],
+  [
+   "Saudi Arabia",
+   100.0
+  ],
+  [
+   "United Arab Emirates",
+   100.0
+  ]
+ ],
+ "highest": [
+  "United Arab Emirates",
+  100.0
+ ],
+ "lowest": [
+  "Korea, Dem. People's Rep.",
+  0.0
+ ],
+ "world_series": [
+  {
+   "year": 2005,
+   "pct": 15.7
+  },
+  {
+   "year": 2006,
+   "pct": 17.4
+  },
+  {
+   "year": 2007,
+   "pct": 20.4
+  },
+  {
+   "year": 2008,
+   "pct": 22.9
+  },
+  {
+   "year": 2009,
+   "pct": 25.5
+  },
+  {
+   "year": 2010,
+   "pct": 28.6
+  },
+  {
+   "year": 2011,
+   "pct": 31.0
+  },
+  {
+   "year": 2012,
+   "pct": 33.5
+  },
+  {
+   "year": 2013,
+   "pct": 35.5
+  },
+  {
+   "year": 2014,
+   "pct": 37.6
+  },
+  {
+   "year": 2015,
+   "pct": 40.0
+  },
+  {
+   "year": 2016,
+   "pct": 43.8
+  },
+  {
+   "year": 2017,
+   "pct": 46.6
+  },
+  {
+   "year": 2018,
+   "pct": 49.7
+  },
+  {
+   "year": 2019,
+   "pct": 53.9
+  },
+  {
+   "year": 2020,
+   "pct": 60.3
+  },
+  {
+   "year": 2021,
+   "pct": 64.0
+  },
+  {
+   "year": 2022,
+   "pct": 67.5
+  },
+  {
+   "year": 2023,
+   "pct": 70.2
+  },
+  {
+   "year": 2024,
+   "pct": 72.3
+  },
+  {
+   "year": 2025,
+   "pct": 74.1
+  },
+  {
+   "year": 2026,
+   "pct": 76.3
+  }
+ ],
+ "world_last": {
+  "year": 2026,
+  "pct": 76.3
+ },
+ "not": "Individuals using the internet as a share of population; not a measure of connection quality or speed. The latest year differs by country, and country figures come from ITU via the World Bank WDI API."
+}

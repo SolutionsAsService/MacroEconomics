@@ -13,6 +13,7 @@ export default function Home() {
           downloaded CSVs, and each page names its source and licence.
         </p>
         <div className="btn-row">
+          <Link className="btn" href="/atlas/">Browse the atlas</Link>
           <Link className="btn" href="/market-returns/">Market returns</Link>
           <Link className="btn" href="/gold/">Gold prices</Link>
         </div>
@@ -39,6 +40,21 @@ export default function Home() {
             </p>
             <Link href="/gold/">Read the series →</Link>
           </article>
+        </div>
+      </section>
+
+      <section className="band wrap">
+        <h2>Atlas datasets</h2>
+        <div className="grid">
+          {[
+            ['/atlas/gambling/', 'Gambling revenue', 'US operator win by state and vertical'],
+            ['/atlas/hours/', 'Hours worked', 'Annual hours per worker in 45 countries'],
+            ['/atlas/emissions/', 'Emissions', 'Territorial fossil CO2 and EDGAR non-CO2 gases'],
+            ['/atlas/internet/', 'Internet users', 'Share of population online, by country'],
+            ['/atlas/hdi/', 'Human development', 'The UNDP HDI and its companion indices'],
+          ].map(([href, label, blurb]) => (
+            <article className="card" key={href}><h3>{label}</h3><p>{blurb}</p><Link href={href}>Read the series →</Link></article>
+          ))}
         </div>
       </section>
 

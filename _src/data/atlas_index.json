@@ -1,0 +1,104 @@
+{
+ "datasets": [
+  {
+   "name": "US gambling revenue",
+   "page": "gambling",
+   "dataset": "atlas_gambling.json",
+   "repo": "us-gambling-revenue",
+   "source_url": "https://github.com/datasets/us-gambling-revenue",
+   "licence": "PDDL-1.0",
+   "licence_title": "Open Data Commons Public Domain Dedication and License 1.0",
+   "sources": [
+    "Connecticut Department of Consumer Protection, Selected Online Casino Gaming Data (data.ct.gov)",
+    "Connecticut Department of Consumer Protection, Selected Online Sport Wagering Data (data.ct.gov)",
+    "Connecticut Department of Consumer Protection, Schedule of Selected Retail Sports Wagering Data (data.ct.gov)"
+   ],
+   "raw_files": [
+    "us-gambling-revenue-annual-totals.csv",
+    "us-gambling-revenue-annual-by-state.csv",
+    "us-gambling-revenue-monthly-totals.csv",
+    "us-gambling-revenue-coverage.csv"
+   ],
+   "not": "Revenue is operator win as reported by state agencies, not household spending or tax receipts; only states that report a vertical are covered, and coverage changes by year."
+  },
+  {
+   "name": "Hours worked by country",
+   "page": "hours",
+   "dataset": "atlas_hours.json",
+   "repo": "hours-worked-by-country",
+   "source_url": "https://github.com/datasets/hours-worked-by-country",
+   "licence": "OECD Terms of Use",
+   "licence_title": "OECD Terms & Conditions, section 3 (Data): any use, including commercial, with credit to the OECD",
+   "sources": [
+    "OECD, Average annual hours actually worked per worker (OECD Data Explorer dataflow OECD.ELS.SAE:DSD_HW@DF_AVG_ANN_HRS_WKD, version 1.0)",
+    "OECD, Detailed notes and sources for the hours worked data (LFS notes and sources)",
+    "OECD Data Explorer SDMX API (how the data were retrieved)"
+   ],
+   "raw_files": [
+    "hours-worked-by-country-hours-worked.csv",
+    "hours-worked-by-country-latest.csv",
+    "hours-worked-by-country-oecd-average.csv"
+   ],
+   "not": "Average annual hours actually worked per worker; not hours per person of working age, not a measure of productivity, and the latest year differs by country."
+  },
+  {
+   "name": "Greenhouse gas emissions by country",
+   "page": "emissions",
+   "dataset": "atlas_emissions.json",
+   "repo": "ghg-emissions-by-country",
+   "source_url": "https://github.com/datasets/ghg-emissions-by-country",
+   "licence": "CC-BY-4.0",
+   "licence_title": "Creative Commons Attribution 4.0. Global Carbon Budget 2026 national fossil emissions: ICOS Carbon Portal data licence (CC BY 4.0) for the GCB 2026 supplemental data, and CC BY 4.0 on the Zenodo record of the GCP fossil CO2 dataset 2026v11. EDGAR CH4, N2O and F-gases: \"Unless otherwise noted, all material owned by the European Union is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence.\" Credit: Global Carbon Project, Global Carbon Budget 2026 (Friedlingstein et al., 2026); European Commission, JRC, EDGAR Community GHG database, version EDGAR_2026_GHG (2026). Changes: reshaped, MtC converted to MtCO2, EDGAR sectors summed by gas.",
+   "sources": [
+    "Global Carbon Project, Global Carbon Budget 2026: National fossil carbon emissions v2026 (National_Fossil_Carbon_Emissions_2026_v0.1.xlsx), GCB data hub",
+    "Global Carbon Project, Supplemental data of Global Carbon Budget 2026, ICOS Carbon Portal, doi:10.18160/GCP-2026 (same file, licence CC BY 4.0)",
+    "Andrew, R. M. and Peters, G. P.: The Global Carbon Project's fossil CO2 emissions dataset, 2026v11, Zenodo, doi:10.5281/zenodo.23667912 (used for ISO codes and to cross-check territorial values)"
+   ],
+   "raw_files": [
+    "ghg-emissions-by-country-gcb-fossil-co2.csv",
+    "ghg-emissions-by-country-edgar-non-co2-ghg.csv"
+   ],
+   "not": "Territorial fossil CO2 in million tonnes, and separate EDGAR non-CO2 gases in MtCO2e; they are different measures and are not added together here. Consumption-based emissions and transfers are in the source but not charted."
+  },
+  {
+   "name": "Internet users by country",
+   "page": "internet",
+   "dataset": "atlas_internet.json",
+   "repo": "internet-users-by-country",
+   "source_url": "https://github.com/datasets/internet-users-by-country",
+   "licence": "ITU-Website-Terms-of-Use",
+   "licence_title": "ITU Website Terms of Use: \"download, copy and use content for personal, educational, or non-commercial purposes provided that you acknowledge the source\"",
+   "sources": [
+    "ITU Key ICT indicator aggregates, world and regions, November 2026 (xlsx, ITU DataHub, for Facts and Figures 2026)",
+    "ITU SDG indicator 17.8.1 workbook: individuals using the Internet by country (cross-check)",
+    "World Bank WDI API: IT.NET.USER.ZS Individuals using the Internet (% of population), from ITU"
+   ],
+   "raw_files": [
+    "internet-users-by-country-adoption-by-country.csv",
+    "internet-users-by-country-latest.csv",
+    "internet-users-by-country-world-and-regions.csv"
+   ],
+   "not": "Individuals using the internet as a share of population; not a measure of connection quality or speed. The latest year differs by country, and country figures come from ITU via the World Bank WDI API."
+  },
+  {
+   "name": "Human Development Index",
+   "page": "hdi",
+   "dataset": "atlas_hdi.json",
+   "repo": "human-development-index",
+   "source_url": "https://github.com/datasets/human-development-index",
+   "licence": "CC-BY-3.0",
+   "licence_title": "Creative Commons Attribution 3.0 IGO (CC BY 3.0 IGO), the CC BY 3.0 licence for intergovernmental organisations. UNDP HDRO terms of use: \"All materials provided on this website are copyrighted under the Creative Commons Attribution 3.0 IGO license.\" Attribution: UNDP (United Nations Development Programme). 2025. Human Development Report 2025 - A matter of choice: People and possibilities in the age of AI. New York.",
+   "sources": [
+    "UNDP Human Development Report Office, HDR 2025 composite indices complete time series (CSV)",
+    "UNDP Human Development Report Office, HDR 2025 composite indices metadata (variable definitions)",
+    "UNDP Human Development Report Office, Documentation and downloads"
+   ],
+   "raw_files": [
+    "human-development-index-hdi.csv",
+    "human-development-index-countries.csv"
+   ],
+   "not": "HDI is a composite index of health, education and income, not income per person and not a measure of wellbeing; other indicators (IHDI, GDI, GII, PHDI) are in the source but not charted here."
+  }
+ ],
+ "count": 5
+}

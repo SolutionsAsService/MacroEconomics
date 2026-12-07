@@ -1,0 +1,802 @@
+{
+ "name": "Greenhouse gas emissions by country",
+ "repo": "ghg-emissions-by-country",
+ "page": "emissions",
+ "source": [
+  "Global Carbon Project, Global Carbon Budget 2026: National fossil carbon emissions v2026 (National_Fossil_Carbon_Emissions_2026_v0.1.xlsx), GCB data hub",
+  "Global Carbon Project, Supplemental data of Global Carbon Budget 2026, ICOS Carbon Portal, doi:10.18160/GCP-2026 (same file, licence CC BY 4.0)",
+  "Andrew, R. M. and Peters, G. P.: The Global Carbon Project's fossil CO2 emissions dataset, 2026v11, Zenodo, doi:10.5281/zenodo.23667912 (used for ISO codes and to cross-check territorial values)"
+ ],
+ "licence": "CC-BY-4.0",
+ "licence_title": "Creative Commons Attribution 4.0. Global Carbon Budget 2026 national fossil emissions: ICOS Carbon Portal data licence (CC BY 4.0) for the GCB 2026 supplemental data, and CC BY 4.0 on the Zenodo record of the GCP fossil CO2 dataset 2026v11. EDGAR CH4, N2O and F-gases: \"Unless otherwise noted, all material owned by the European Union is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence.\" Credit: Global Carbon Project, Global Carbon Budget 2026 (Friedlingstein et al., 2026); European Commission, JRC, EDGAR Community GHG database, version EDGAR_2026_GHG (2026). Changes: reshaped, MtC converted to MtCO2, EDGAR sectors summed by gas.",
+ "source_url": "https://github.com/datasets/ghg-emissions-by-country",
+ "raw_files": [
+  "ghg-emissions-by-country-gcb-fossil-co2.csv",
+  "ghg-emissions-by-country-edgar-non-co2-ghg.csv"
+ ],
+ "co2_rows": 39124,
+ "edgar_rows": 11872,
+ "countries": 219,
+ "first_year": 1850,
+ "co2_last_year": 2025,
+ "edgar_last_year": 2025,
+ "top": [
+  [
+   "China",
+   12417.494
+  ],
+  [
+   "USA",
+   5035.562
+  ],
+  [
+   "India",
+   3203.407
+  ],
+  [
+   "Russia",
+   1766.671
+  ],
+  [
+   "Japan",
+   960.245
+  ],
+  [
+   "Iran",
+   855.278
+  ],
+  [
+   "Indonesia",
+   821.803
+  ],
+  [
+   "Saudi Arabia",
+   638.247
+  ],
+  [
+   "South Korea",
+   580.635
+  ],
+  [
+   "Germany",
+   573.466
+  ],
+  [
+   "Canada",
+   547.319
+  ],
+  [
+   "Brazil",
+   496.686
+  ],
+  [
+   "Türkiye",
+   485.938
+  ],
+  [
+   "Mexico",
+   470.882
+  ],
+  [
+   "South Africa",
+   460.126
+  ]
+ ],
+ "top_country": [
+  "China",
+  12417.494
+ ],
+ "top_share": 0.3288916844143777,
+ "top_world_share": 0.3184372418426046,
+ "world_series": [
+  {
+   "year": 1850,
+   "mtco2": 196.915
+  },
+  {
+   "year": 1851,
+   "mtco2": 198.852
+  },
+  {
+   "year": 1852,
+   "mtco2": 207.675
+  },
+  {
+   "year": 1853,
+   "mtco2": 217.322
+  },
+  {
+   "year": 1854,
+   "mtco2": 255.129
+  },
+  {
+   "year": 1855,
+   "mtco2": 260.355
+  },
+  {
+   "year": 1856,
+   "mtco2": 278.345
+  },
+  {
+   "year": 1857,
+   "mtco2": 281.285
+  },
+  {
+   "year": 1858,
+   "mtco2": 285.657
+  },
+  {
+   "year": 1859,
+   "mtco2": 302.684
+  },
+  {
+   "year": 1860,
+   "mtco2": 332.415
+  },
+  {
+   "year": 1861,
+   "mtco2": 349.31
+  },
+  {
+   "year": 1862,
+   "mtco2": 356.115
+  },
+  {
+   "year": 1863,
+   "mtco2": 379.663
+  },
+  {
+   "year": 1864,
+   "mtco2": 409.657
+  },
+  {
+   "year": 1865,
+   "mtco2": 434.988
+  },
+  {
+   "year": 1866,
+   "mtco2": 449.209
+  },
+  {
+   "year": 1867,
+   "mtco2": 480.963
+  },
+  {
+   "year": 1868,
+   "mtco2": 494.65
+  },
+  {
+   "year": 1869,
+   "mtco2": 524.896
+  },
+  {
+   "year": 1870,
+   "mtco2": 536.296
+  },
+  {
+   "year": 1871,
+   "mtco2": 569.957
+  },
+  {
+   "year": 1872,
+   "mtco2": 631.148
+  },
+  {
+   "year": 1873,
+   "mtco2": 670.658
+  },
+  {
+   "year": 1874,
+   "mtco2": 628.856
+  },
+  {
+   "year": 1875,
+   "mtco2": 681.243
+  },
+  {
+   "year": 1876,
+   "mtco2": 690.778
+  },
+  {
+   "year": 1877,
+   "mtco2": 704.479
+  },
+  {
+   "year": 1878,
+   "mtco2": 710.082
+  },
+  {
+   "year": 1879,
+   "mtco2": 760.219
+  },
+  {
+   "year": 1880,
+   "mtco2": 858.495
+  },
+  {
+   "year": 1881,
+   "mtco2": 888.464
+  },
+  {
+   "year": 1882,
+   "mtco2": 938.477
+  },
+  {
+   "year": 1883,
+   "mtco2": 998.206
+  },
+  {
+   "year": 1884,
+   "mtco2": 1010.13
+  },
+  {
+   "year": 1885,
+   "mtco2": 1017.885
+  },
+  {
+   "year": 1886,
+   "mtco2": 1033.463
+  },
+  {
+   "year": 1887,
+   "mtco2": 1084.83
+  },
+  {
+   "year": 1888,
+   "mtco2": 1202.012
+  },
+  {
+   "year": 1889,
+   "mtco2": 1202.864
+  },
+  {
+   "year": 1890,
+   "mtco2": 1308.14
+  },
+  {
+   "year": 1891,
+   "mtco2": 1370.536
+  },
+  {
+   "year": 1892,
+   "mtco2": 1381.612
+  },
+  {
+   "year": 1893,
+   "mtco2": 1364.271
+  },
+  {
+   "year": 1894,
+   "mtco2": 1413.411
+  },
+  {
+   "year": 1895,
+   "mtco2": 1498.604
+  },
+  {
+   "year": 1896,
+   "mtco2": 1548.297
+  },
+  {
+   "year": 1897,
+   "mtco2": 1621.509
+  },
+  {
+   "year": 1898,
+   "mtco2": 1710.395
+  },
+  {
+   "year": 1899,
+   "mtco2": 1868.219
+  },
+  {
+   "year": 1900,
+   "mtco2": 1966.823
+  },
+  {
+   "year": 1901,
+   "mtco2": 2029.841
+  },
+  {
+   "year": 1902,
+   "mtco2": 2081.102
+  },
+  {
+   "year": 1903,
+   "mtco2": 2268.78
+  },
+  {
+   "year": 1904,
+   "mtco2": 2294.486
+  },
+  {
+   "year": 1905,
+   "mtco2": 2445.115
+  },
+  {
+   "year": 1906,
+   "mtco2": 2554.046
+  },
+  {
+   "year": 1907,
+   "mtco2": 2910.31
+  },
+  {
+   "year": 1908,
+   "mtco2": 2796.128
+  },
+  {
+   "year": 1909,
+   "mtco2": 2913.26
+  },
+  {
+   "year": 1910,
+   "mtco2": 3056.996
+  },
+  {
+   "year": 1911,
+   "mtco2": 3104.075
+  },
+  {
+   "year": 1912,
+   "mtco2": 3261.379
+  },
+  {
+   "year": 1913,
+   "mtco2": 3532.942
+  },
+  {
+   "year": 1914,
+   "mtco2": 3203.701
+  },
+  {
+   "year": 1915,
+   "mtco2": 3152.814
+  },
+  {
+   "year": 1916,
+   "mtco2": 3405.112
+  },
+  {
+   "year": 1917,
+   "mtco2": 3559.354
+  },
+  {
+   "year": 1918,
+   "mtco2": 3509.262
+  },
+  {
+   "year": 1919,
+   "mtco2": 3045.023
+  },
+  {
+   "year": 1920,
+   "mtco2": 3551.823
+  },
+  {
+   "year": 1921,
+   "mtco2": 3121.286
+  },
+  {
+   "year": 1922,
+   "mtco2": 3271.555
+  },
+  {
+   "year": 1923,
+   "mtco2": 3716.171
+  },
+  {
+   "year": 1924,
+   "mtco2": 3730.903
+  },
+  {
+   "year": 1925,
+   "mtco2": 3756.099
+  },
+  {
+   "year": 1926,
+   "mtco2": 3694.298
+  },
+  {
+   "year": 1927,
+   "mtco2": 4032.549
+  },
+  {
+   "year": 1928,
+   "mtco2": 4000.579
+  },
+  {
+   "year": 1929,
+   "mtco2": 4293.019
+  },
+  {
+   "year": 1930,
+   "mtco2": 3963.949
+  },
+  {
+   "year": 1931,
+   "mtco2": 3543.316
+  },
+  {
+   "year": 1932,
+   "mtco2": 3195.65
+  },
+  {
+   "year": 1933,
+   "mtco2": 3365.782
+  },
+  {
+   "year": 1934,
+   "mtco2": 3659.833
+  },
+  {
+   "year": 1935,
+   "mtco2": 3840.063
+  },
+  {
+   "year": 1936,
+   "mtco2": 4212.012
+  },
+  {
+   "year": 1937,
+   "mtco2": 4502.055
+  },
+  {
+   "year": 1938,
+   "mtco2": 4238.613
+  },
+  {
+   "year": 1939,
+   "mtco2": 4484.169
+  },
+  {
+   "year": 1940,
+   "mtco2": 4898.433
+  },
+  {
+   "year": 1941,
+   "mtco2": 5005.949
+  },
+  {
+   "year": 1942,
+   "mtco2": 4987.023
+  },
+  {
+   "year": 1943,
+   "mtco2": 5078.106
+  },
+  {
+   "year": 1944,
+   "mtco2": 5169.466
+  },
+  {
+   "year": 1945,
+   "mtco2": 4294.616
+  },
+  {
+   "year": 1946,
+   "mtco2": 4619.255
+  },
+  {
+   "year": 1947,
+   "mtco2": 5177.196
+  },
+  {
+   "year": 1948,
+   "mtco2": 5461.781
+  },
+  {
+   "year": 1949,
+   "mtco2": 5213.678
+  },
+  {
+   "year": 1950,
+   "mtco2": 5924.495
+  },
+  {
+   "year": 1951,
+   "mtco2": 6378.454
+  },
+  {
+   "year": 1952,
+   "mtco2": 6459.393
+  },
+  {
+   "year": 1953,
+   "mtco2": 6640.496
+  },
+  {
+   "year": 1954,
+   "mtco2": 6776.052
+  },
+  {
+   "year": 1955,
+   "mtco2": 7431.486
+  },
+  {
+   "year": 1956,
+   "mtco2": 7914.752
+  },
+  {
+   "year": 1957,
+   "mtco2": 8169.666
+  },
+  {
+   "year": 1958,
+   "mtco2": 8403.626
+  },
+  {
+   "year": 1959,
+   "mtco2": 8845.36
+  },
+  {
+   "year": 1960,
+   "mtco2": 9384.925
+  },
+  {
+   "year": 1961,
+   "mtco2": 9422.807
+  },
+  {
+   "year": 1962,
+   "mtco2": 9761.07
+  },
+  {
+   "year": 1963,
+   "mtco2": 10313.528
+  },
+  {
+   "year": 1964,
+   "mtco2": 10882.468
+  },
+  {
+   "year": 1965,
+   "mtco2": 11362.074
+  },
+  {
+   "year": 1966,
+   "mtco2": 11920.8
+  },
+  {
+   "year": 1967,
+   "mtco2": 12295.011
+  },
+  {
+   "year": 1968,
+   "mtco2": 12978.213
+  },
+  {
+   "year": 1969,
+   "mtco2": 13846.282
+  },
+  {
+   "year": 1970,
+   "mtco2": 14693.278
+  },
+  {
+   "year": 1971,
+   "mtco2": 15282.6
+  },
+  {
+   "year": 1972,
+   "mtco2": 15989.476
+  },
+  {
+   "year": 1973,
+   "mtco2": 16857.452
+  },
+  {
+   "year": 1974,
+   "mtco2": 16765.547
+  },
+  {
+   "year": 1975,
+   "mtco2": 16724.344
+  },
+  {
+   "year": 1976,
+   "mtco2": 17715.143
+  },
+  {
+   "year": 1977,
+   "mtco2": 18211.154
+  },
+  {
+   "year": 1978,
+   "mtco2": 18879.244
+  },
+  {
+   "year": 1979,
+   "mtco2": 19368.337
+  },
+  {
+   "year": 1980,
+   "mtco2": 19228.922
+  },
+  {
+   "year": 1981,
+   "mtco2": 18731.206
+  },
+  {
+   "year": 1982,
+   "mtco2": 18582.667
+  },
+  {
+   "year": 1983,
+   "mtco2": 18786.507
+  },
+  {
+   "year": 1984,
+   "mtco2": 19358.866
+  },
+  {
+   "year": 1985,
+   "mtco2": 20048.312
+  },
+  {
+   "year": 1986,
+   "mtco2": 20346.312
+  },
+  {
+   "year": 1987,
+   "mtco2": 21098.291
+  },
+  {
+   "year": 1988,
+   "mtco2": 21927.662
+  },
+  {
+   "year": 1989,
+   "mtco2": 22236.113
+  },
+  {
+   "year": 1990,
+   "mtco2": 22779.53
+  },
+  {
+   "year": 1991,
+   "mtco2": 23238.238
+  },
+  {
+   "year": 1992,
+   "mtco2": 22546.622
+  },
+  {
+   "year": 1993,
+   "mtco2": 22779.688
+  },
+  {
+   "year": 1994,
+   "mtco2": 23013.692
+  },
+  {
+   "year": 1995,
+   "mtco2": 23558.908
+  },
+  {
+   "year": 1996,
+   "mtco2": 24273.401
+  },
+  {
+   "year": 1997,
+   "mtco2": 24431.874
+  },
+  {
+   "year": 1998,
+   "mtco2": 24344.884
+  },
+  {
+   "year": 1999,
+   "mtco2": 24852.392
+  },
+  {
+   "year": 2000,
+   "mtco2": 25507.823
+  },
+  {
+   "year": 2001,
+   "mtco2": 25681.364
+  },
+  {
+   "year": 2002,
+   "mtco2": 26252.637
+  },
+  {
+   "year": 2003,
+   "mtco2": 27640.972
+  },
+  {
+   "year": 2004,
+   "mtco2": 28609.527
+  },
+  {
+   "year": 2005,
+   "mtco2": 29632.664
+  },
+  {
+   "year": 2006,
+   "mtco2": 30574.147
+  },
+  {
+   "year": 2007,
+   "mtco2": 31517.08
+  },
+  {
+   "year": 2008,
+   "mtco2": 32048.349
+  },
+  {
+   "year": 2009,
+   "mtco2": 31507.738
+  },
+  {
+   "year": 2010,
+   "mtco2": 33323.945
+  },
+  {
+   "year": 2011,
+   "mtco2": 34511.473
+  },
+  {
+   "year": 2012,
+   "mtco2": 34924.853
+  },
+  {
+   "year": 2013,
+   "mtco2": 35265.222
+  },
+  {
+   "year": 2014,
+   "mtco2": 35522.058
+  },
+  {
+   "year": 2015,
+   "mtco2": 35485.729
+  },
+  {
+   "year": 2016,
+   "mtco2": 35487.798
+  },
+  {
+   "year": 2017,
+   "mtco2": 36074.036
+  },
+  {
+   "year": 2018,
+   "mtco2": 36863.243
+  },
+  {
+   "year": 2019,
+   "mtco2": 37060.625
+  },
+  {
+   "year": 2020,
+   "mtco2": 35095.286
+  },
+  {
+   "year": 2021,
+   "mtco2": 36889.069
+  },
+  {
+   "year": 2022,
+   "mtco2": 37471.127
+  },
+  {
+   "year": 2023,
+   "mtco2": 38138.916
+  },
+  {
+   "year": 2024,
+   "mtco2": 38647.412
+  },
+  {
+   "year": 2025,
+   "mtco2": 38995.106
+  }
+ ],
+ "world_last": {
+  "year": 2025,
+  "mtco2": 38995.106
+ },
+ "not": "Territorial fossil CO2 in million tonnes, and separate EDGAR non-CO2 gases in MtCO2e; they are different measures and are not added together here. Consumption-based emissions and transfers are in the source but not charted."
+}

@@ -275,3 +275,17 @@ tbody th { font-weight: 700; }
 .lines-legend svg { display: inline-block; width: 36px; height: 10px; }
 .scroll-x { overflow-x: auto; }
 .scroll-x .scatter { min-width: 680px; }
+
+/* Atlas: one searchable index, and the page-to-dataset map. */
+.atlas-group { margin-block: 28px 36px; }
+.atlas-group h2 { border-bottom: 3px solid var(--ink); padding-bottom: 6px; }
+.atlas-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.atlas-list li { display: grid; gap: 4px; border: 2px solid var(--ink); padding: 12px 14px; background: var(--paper); }
+.atlas-list li[hidden] { display: none; }
+.atlas-list a { font-weight: 800; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--red); justify-self: start; }
+.atlas-list a:hover { color: var(--red-ink); }
+.atlas-list span { font-size: .88rem; color: var(--muted); }
+.data-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 6px 24px; }
+.data-list li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--hair); padding: 6px 0; font-family: ui-monospace, monospace; font-size: .85rem; }
+.data-list span { color: var(--muted); }
+#atlas-q { max-width: 28rem; }

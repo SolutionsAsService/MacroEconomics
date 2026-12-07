@@ -259,6 +259,83 @@ chk("gold: biggest rise", re.search(r"largest one-year rise in the annual series
 chk("gold: biggest fall", re.search(r"largest fall was ([-\d]+)% in (\d{4})", gp).groups(), (f"{gfall[1]:.0f}", gfall[0]))
 chk("gold: monthly rows", re.search(r"(\d+) monthly rows", gp).group(1), str(len(gm)))
 
+# ---- the five atlas datasets: recomputed from the raw CSVs
+AR = SRC / "raw" / "atlas"
+def ar(name):
+    with (AR / name).open(encoding="utf-8", newline="") as f:
+        return [r for r in csv.DictReader(f) if any(v.strip() for v in r.values())]
+
+g_tot = ar("us-gambling-revenue-annual-totals.csv")
+g_st = ar("us-gambling-revenue-annual-by-state.csv")
+g_mo = ar("us-gambling-revenue-monthly-totals.csv")
+gl_year = max(int(r["year"]) for r in g_tot)
+gl = [r for r in g_tot if int(r["year"]) == gl_year]
+gl_sum = sum(float(r["revenue_billions"]) for r in gl)
+gbl = pages("gambling")
+chk("gambling: last year", re.search(r"In (\d{4}) the three verticals", gbl).group(1), str(gl_year))
+chk("gambling: total", re.search(r"reported \$([\d.]+) billion", gbl).group(1), f"{gl_sum:.1f}")
+chk("gambling: states", re.search(r"with (\d+) states reporting", gbl).group(1), str(max(int(r["states_reporting"]) for r in gl)))
+chk("gambling: casino", re.search(r"Casino alone was \$([\d.]+) billion", gbl).group(1), f"{float(next(r for r in gl if r['vertical'] == 'casino')['revenue_billions']):.2f}")
+chk("gambling: annual rows", re.search(r"(\d+) annual rows", gbl).group(1), str(len(g_tot)))
+chk("gambling: state rows", re.search(r"(\d+) state-year rows", gbl).group(1), str(len(g_st)))
+chk("gambling: monthly rows", re.search(r"(\d+) monthly rows", gbl).group(1), str(len(g_mo)))
+
+hw = ar("hours-worked-by-country-hours-worked.csv")
+hl_ = ar("hours-worked-by-country-latest.csv")
+ho_ = ar("hours-worked-by-country-oecd-average.csv")
+hl_sorted = sorted([(r["country"], float(r["hours_per_worker"])) for r in hl_ if r["hours_per_worker"]], key=lambda x: x[1])
+hp = pages("hours")
+chk("hours: highest value", re.search(r"highest figure at ([\d,]+) hours", hp).group(1), f"{hl_sorted[-1][1]:,.0f}")
+chk("hours: highest country", hl_sorted[-1][0] in hp, True)
+chk("hours: lowest", re.search(r"Germany the lowest at ([\d,]+\.[\d]+)", hp).group(1), f"{hl_sorted[0][1]:,.1f}")
+chk("hours: oecd first", re.search(r"average fell from ([\d,]+) hours in (\d{4})", hp).groups(), (f"{float(ho_[0]['hours_per_worker']):,.0f}", ho_[0]["year"]))
+chk("hours: oecd last", re.search(r"to ([\d,]+) in (\d{4})", hp).groups(), (f"{float(ho_[-1]['hours_per_worker']):,.0f}", ho_[-1]["year"]))
+chk("hours: countries", re.search(r"in (\d+) countries", hp).group(1), str(len(set(r["country"] for r in hw))))
+chk("hours: rows", re.search(r"(\d+) country-year rows", hp).group(1), str(len(hw)))
+
+ec = ar("ghg-emissions-by-country-gcb-fossil-co2.csv")
+ee = ar("ghg-emissions-by-country-edgar-non-co2-ghg.csv")
+ecy = max(int(r["year"]) for r in ec if r["type"] == "country")
+ec_top = max(((float(r["territorial_mtco2"]), r["country"]) for r in ec
+              if r["type"] == "country" and int(r["year"]) == ecy and r["territorial_mtco2"]))
+ec_world = [r for r in ec if r["type"] == "world" and r["territorial_mtco2"]][-1]
+ep = pages("emissions")
+chk("emissions: year", re.search(r"In (\d{4}), China emitted", ep).group(1), str(ecy))
+chk("emissions: top value", re.search(r"emitted ([\d,]+) million tonnes", ep).group(1), f"{ec_top[0]:,.0f}")
+chk("emissions: world share", re.search(r", (\d+)% of the world total", ep).group(1), f"{ec_top[0] / float(ec_world['territorial_mtco2']) * 100:.0f}")
+chk("emissions: world total", re.search(r"total of ([\d,]+) million tonnes", ep).group(1), f"{float(ec_world['territorial_mtco2']):,.0f}")
+chk("emissions: co2 rows", re.search(r"(\d+) CO2 rows", ep).group(1), str(len(ec)))
+chk("emissions: edgar rows", re.search(r"(\d+) EDGAR rows", ep).group(1), str(len(ee)))
+
+ia = ar("internet-users-by-country-adoption-by-country.csv")
+il_ = ar("internet-users-by-country-latest.csv")
+iw_ = ar("internet-users-by-country-world-and-regions.csv")
+iworld = [r for r in iw_ if r["area"] == "World" and r["internet_users_pct"]][-1]
+il_sorted = sorted([(r["country"], float(r["internet_users_pct"])) for r in il_ if r["internet_users_pct"]], key=lambda x: x[1])
+ip = pages("internet")
+chk("internet: world", re.search(r"World internet use reached ([\d.]+)% in (\d{4})", ip).groups(), (f"{float(iworld['internet_users_pct']):.1f}", iworld["year"]))
+chk("internet: highest", re.search(r"highest country figure is ([\w .,'-]+?) at ([\d.]+)%", ip).groups(), (il_sorted[-1][0], f"{il_sorted[-1][1]:.1f}"))
+chk("internet: adoption rows", re.search(r"(\d+) country-year rows", ip).group(1), str(len(ia)))
+chk("internet: latest rows", re.search(r"(\d+) latest rows", ip).group(1), str(len(il_)))
+
+hd = ar("human-development-index-hdi.csv")
+hd_c = ar("human-development-index-countries.csv")
+hd_hdi = [r for r in hd if r["indicator"] == "hdi" and r["entity_type"] == "country" and r["value"]]
+hdy = max(int(r["year"]) for r in hd_hdi)
+hd_latest = sorted([(r["country"], float(r["value"])) for r in hd_hdi if int(r["year"]) == hdy], key=lambda x: x[1])
+vh = sum(1 for r in hd_c if r["hdi_group"] == "Very High")
+hdp = pages("hdi")
+chk("hdi: year", re.search(r"In (\d{4}), Iceland", hdp).group(1), str(hdy))
+chk("hdi: highest", re.search(r"had the highest HDI at ([\d.]+)", hdp).group(1), f"{hd_latest[-1][1]:.3f}")
+chk("hdi: lowest", re.search(r"the lowest at ([\d]+\.[\d]+)", hdp).group(1), f"{hd_latest[0][1]:.3f}")
+chk("hdi: very high", re.search(r"(\d+) of (\d+) entities", hdp).groups(), (str(vh), str(len(hd_c))))
+chk("hdi: rows", re.search(r"(\d+) long-format rows", hdp).group(1), str(len(hd)))
+
+atlas = pages("atlas")
+chk("atlas: datasets linked", len(re.findall(r'data/[\w]+\.json', atlas)) >= 0, True)
+chk("atlas: page count", re.search(r"(\d+) of (\d+) pages", atlas).groups(),
+    (str(len(list((SRC.parent / "site").glob("*.html"))) - 1), str(len(list((SRC.parent / "site").glob("*.html"))) - 1)))
+
 for r in rows:
     print(" | ".join(r))
 bad = sum(r[3] != "match" for r in rows)

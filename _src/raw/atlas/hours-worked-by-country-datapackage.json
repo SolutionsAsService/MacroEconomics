@@ -1,0 +1,392 @@
+{
+  "name": "hours-worked-by-country",
+  "title": "Hours Worked per Worker by Country",
+  "description": "Average hours worked per year by each person in work, for 45 countries, back to 1950 for the US, France and Sweden. The OECD average fell from about 2,030 hours in 1970 to 1,740 in 2025, 15% fewer.",
+  "status": "structured",
+  "keywords": [
+    "hours worked by country",
+    "average annual hours worked",
+    "working hours by country",
+    "annual hours worked per worker",
+    "average annual working hours by country",
+    "four-day week",
+    "OECD hours worked",
+    "working time",
+    "hours worked per employee",
+    "average hours worked in Germany"
+  ],
+  "licenses": [
+    {
+      "name": "OECD Terms of Use",
+      "title": "OECD Terms & Conditions, section 3 (Data): any use, including commercial, with credit to the OECD",
+      "path": "https://www.oecd.org/en/about/terms-conditions.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OECD, Average annual hours actually worked per worker (OECD Data Explorer dataflow OECD.ELS.SAE:DSD_HW@DF_AVG_ANN_HRS_WKD, version 1.0)",
+      "path": "https://sdmx.oecd.org/public/rest/dataflow/OECD.ELS.SAE/DSD_HW@DF_AVG_ANN_HRS_WKD/latest"
+    },
+    {
+      "title": "OECD, Detailed notes and sources for the hours worked data (LFS notes and sources)",
+      "path": "https://www.oecd.org/content/dam/oecd/en/data/datasets/employability-data/LFSNOTES_SOURCES.pdf"
+    },
+    {
+      "title": "OECD Data Explorer SDMX API (how the data were retrieved)",
+      "path": "https://sdmx.oecd.org/public/rest/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "quarterly",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "resources": [
+    {
+      "path": "data/hours-worked.csv",
+      "name": "hours-worked",
+      "title": "Average annual hours actually worked, by country and year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-3 country code (OECD REF_AREA code)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country name, as given in OECD's data."
+          },
+          {
+            "name": "oecd_member",
+            "type": "boolean",
+            "description": "True for the 38 current OECD member countries; false for Bulgaria, Croatia, Cyprus, Malta, Peru, Romania and Russia, which OECD also covers."
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year, 1950 to 2025 (start year varies by country)."
+          },
+          {
+            "name": "hours_per_worker",
+            "type": "number",
+            "description": "Average hours actually worked per year by each person in employment, employees and the self-employed together (OECD WORKER_STATUS=_T): total hours worked over the year divided by the average number of people in employment. Part-time workers count as well as full-time. Empty where OECD has no figure.",
+            "unit": "hours per year",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "hours_per_employee",
+            "type": "number",
+            "description": "Average hours actually worked per year by each employee (OECD WORKER_STATUS=ICSE93_1), excluding the self-employed. Empty where OECD has no figure.",
+            "unit": "hours per year",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": [
+          "country_code",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "data/oecd-average.csv",
+      "name": "oecd-average",
+      "title": "OECD average annual hours actually worked, by year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year, 1970 to 2025."
+          },
+          {
+            "name": "hours_per_worker",
+            "type": "number",
+            "description": "OECD's own average across member countries (REF_AREA=OECD), hours per person in employment per year. Not a simple mean of the rows in hours-worked.csv; see the OECD notes.",
+            "unit": "hours per year",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "hours_per_employee",
+            "type": "number",
+            "description": "OECD's own average across member countries for employees only, hours per year.",
+            "unit": "hours per year",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": [
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "data/latest.csv",
+      "name": "latest",
+      "title": "Each country's latest year of hours worked",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-3 country code (OECD REF_AREA code)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country name, as given in OECD's data."
+          },
+          {
+            "name": "oecd_member",
+            "type": "boolean",
+            "description": "True for the 38 current OECD member countries; false for Bulgaria, Croatia, Cyprus, Malta, Peru, Romania and Russia, which OECD also covers."
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Latest year with a total-employment figure; 2025 for most countries, earlier for Colombia and Peru (2024), Russia (2020) and Türkiye (2021)."
+          },
+          {
+            "name": "hours_per_worker",
+            "type": "number",
+            "description": "Average hours actually worked per year by each person in employment, employees and the self-employed together (OECD WORKER_STATUS=_T): total hours worked over the year divided by the average number of people in employment. Part-time workers count as well as full-time. Empty where OECD has no figure.",
+            "unit": "hours per year",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "hours_per_employee",
+            "type": "number",
+            "description": "Average hours actually worked per year by each employee (OECD WORKER_STATUS=ICSE93_1), excluding the self-employed. Empty where OECD has no figure. Taken from the same year as hours_per_worker.",
+            "unit": "hours per year",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": [
+          "country_code"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "oecd-average",
+      "title": "Average hours worked per worker, OECD, since 1970",
+      "description": "OECD average of annual hours actually worked per person in work. It fell from about 2,030 in 1970 to 1,740 in 2025, 15% fewer: about seven 40-hour weeks. The dashed line is a benchmark, not a measurement: 32 hours for 52 weeks, 1,664 hours.",
+      "resourceName": "oecd-average",
+      "specType": "plot",
+      "spec": {
+        "height": 400,
+        "marginLeft": 56,
+        "x": {
+          "tickFormat": "d"
+        },
+        "y": {
+          "tickFormat": ",d",
+          "grid": true,
+          "domain": [
+            1400,
+            2200
+          ],
+          "label": "Hours per worker per year"
+        },
+        "marks": [
+          {
+            "type": "ruleY",
+            "staticData": [
+              {
+                "hours_per_worker": 1664
+              }
+            ],
+            "y": "hours_per_worker",
+            "stroke": "#9ca3af",
+            "strokeDasharray": "4,4",
+            "tip": false
+          },
+          {
+            "type": "areaY",
+            "x": "year",
+            "y": "hours_per_worker",
+            "fill": "#111827",
+            "fillOpacity": 0.06,
+            "tip": false
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "hours_per_worker",
+            "stroke": "#111827",
+            "sort": "year"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 1970,
+                "hours_per_worker": 2031,
+                "label": "1970: about 2,030"
+              }
+            ],
+            "x": "year",
+            "y": "hours_per_worker",
+            "text": "label",
+            "dy": -10,
+            "textAnchor": "start",
+            "dx": 6
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2025,
+                "hours_per_worker": 1736,
+                "label": "2025: about 1,740"
+              }
+            ],
+            "x": "year",
+            "y": "hours_per_worker",
+            "text": "label",
+            "dy": -12,
+            "textAnchor": "end"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 1970,
+                "hours_per_worker": 1664,
+                "label": "Benchmark, 32 hours x 52 weeks: 1,664"
+              }
+            ],
+            "x": "year",
+            "y": "hours_per_worker",
+            "text": "label",
+            "dy": 12,
+            "textAnchor": "start",
+            "dx": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "germany-us-japan",
+      "title": "Hours worked per worker: Germany, Japan and the United States",
+      "description": "Germany's workers put in about 1,330 hours in 2025, down a third from 1,960 in 1970. Japan fell from 2,240 to 1,600. The United States, at 1,800, fell only 8%. OECD advises comparing trends, not levels, across countries.",
+      "resourceName": "hours-worked",
+      "specType": "plot",
+      "spec": {
+        "height": 400,
+        "marginLeft": 56,
+        "x": {
+          "tickFormat": "d"
+        },
+        "y": {
+          "tickFormat": ",d",
+          "grid": true,
+          "domain": [
+            1200,
+            2400
+          ],
+          "label": "Hours per worker per year"
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "year",
+            "y": "hours_per_worker",
+            "stroke": "#8b929d",
+            "sort": "year",
+            "filter": {
+              "field": "country_code",
+              "eq": "USA"
+            }
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "hours_per_worker",
+            "stroke": "#8b929d",
+            "sort": "year",
+            "filter": {
+              "field": "country_code",
+              "eq": "JPN"
+            }
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "hours_per_worker",
+            "stroke": "#111827",
+            "sort": "year",
+            "filter": {
+              "field": "country_code",
+              "eq": "DEU"
+            }
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2025,
+                "hours_per_worker": 1800,
+                "label": "United States: 1,800"
+              }
+            ],
+            "x": "year",
+            "y": "hours_per_worker",
+            "text": "label",
+            "dy": -10,
+            "textAnchor": "end"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2025,
+                "hours_per_worker": 1598,
+                "label": "Japan: 1,600"
+              }
+            ],
+            "x": "year",
+            "y": "hours_per_worker",
+            "text": "label",
+            "dy": 14,
+            "textAnchor": "end"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2025,
+                "hours_per_worker": 1332,
+                "label": "Germany: 1,330"
+              }
+            ],
+            "x": "year",
+            "y": "hours_per_worker",
+            "text": "label",
+            "dy": 14,
+            "textAnchor": "end"
+          }
+        ]
+      }
+    }
+  ]
+}

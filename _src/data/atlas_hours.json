@@ -1,0 +1,440 @@
+{
+ "name": "Hours worked by country",
+ "repo": "hours-worked-by-country",
+ "page": "hours",
+ "source": [
+  "OECD, Average annual hours actually worked per worker (OECD Data Explorer dataflow OECD.ELS.SAE:DSD_HW@DF_AVG_ANN_HRS_WKD, version 1.0)",
+  "OECD, Detailed notes and sources for the hours worked data (LFS notes and sources)",
+  "OECD Data Explorer SDMX API (how the data were retrieved)"
+ ],
+ "licence": "OECD Terms of Use",
+ "licence_title": "OECD Terms & Conditions, section 3 (Data): any use, including commercial, with credit to the OECD",
+ "source_url": "https://github.com/datasets/hours-worked-by-country",
+ "raw_files": [
+  "hours-worked-by-country-hours-worked.csv",
+  "hours-worked-by-country-latest.csv",
+  "hours-worked-by-country-oecd-average.csv"
+ ],
+ "rows": 2064,
+ "countries": 45,
+ "first_year": 1950,
+ "last_year": 2025,
+ "latest_year": 2025,
+ "latest": [
+  [
+   "Germany",
+   1332.2
+  ],
+  [
+   "Denmark",
+   1369.337
+  ],
+  [
+   "Norway",
+   1385.662
+  ],
+  [
+   "Iceland",
+   1420.837
+  ],
+  [
+   "Sweden",
+   1421.206
+  ],
+  [
+   "Netherlands",
+   1436.037
+  ],
+  [
+   "Austria",
+   1442.206
+  ],
+  [
+   "Luxembourg",
+   1459.0
+  ],
+  [
+   "Finland",
+   1491.905
+  ],
+  [
+   "France",
+   1498.293
+  ],
+  [
+   "Switzerland",
+   1512.249
+  ],
+  [
+   "United Kingdom",
+   1532.915
+  ],
+  [
+   "Belgium",
+   1586.0
+  ],
+  [
+   "Latvia",
+   1588.149
+  ],
+  [
+   "Japan",
+   1597.507
+  ],
+  [
+   "Slovenia",
+   1599.433
+  ],
+  [
+   "Estonia",
+   1609.7
+  ],
+  [
+   "Slovak Republic",
+   1618.886
+  ],
+  [
+   "Spain",
+   1632.7
+  ],
+  [
+   "Australia",
+   1633.0
+  ],
+  [
+   "Ireland",
+   1638.974
+  ],
+  [
+   "Bulgaria",
+   1641.222
+  ],
+  [
+   "Hungary",
+   1670.694
+  ],
+  [
+   "Lithuania",
+   1673.062
+  ],
+  [
+   "Canada",
+   1687.0
+  ],
+  [
+   "Italy",
+   1715.7
+  ],
+  [
+   "New Zealand",
+   1723.0
+  ],
+  [
+   "Türkiye",
+   1732.088
+  ],
+  [
+   "Portugal",
+   1764.278
+  ],
+  [
+   "Poland",
+   1775.994
+  ],
+  [
+   "United States",
+   1800.232
+  ],
+  [
+   "Czechia",
+   1823.628
+  ],
+  [
+   "Korea",
+   1833.0
+  ],
+  [
+   "Romania",
+   1835.796
+  ],
+  [
+   "Malta",
+   1844.459
+  ],
+  [
+   "Cyprus",
+   1851.424
+  ],
+  [
+   "Israel",
+   1870.0
+  ],
+  [
+   "Russia",
+   1874.0
+  ],
+  [
+   "Greece",
+   1874.319
+  ],
+  [
+   "Chile",
+   1912.0
+  ],
+  [
+   "Croatia",
+   1945.732
+  ],
+  [
+   "Costa Rica",
+   2182.9
+  ],
+  [
+   "Mexico",
+   2205.4
+  ],
+  [
+   "Colombia",
+   2219.261
+  ],
+  [
+   "Peru",
+   2263.0
+  ]
+ ],
+ "highest": [
+  "Peru",
+  2263.0
+ ],
+ "lowest": [
+  "Germany",
+  1332.2
+ ],
+ "oecd_series": [
+  {
+   "year": 1970,
+   "hours": 2031.263
+  },
+  {
+   "year": 1971,
+   "hours": 2017.559
+  },
+  {
+   "year": 1972,
+   "hours": 2004.66
+  },
+  {
+   "year": 1973,
+   "hours": 1997.689
+  },
+  {
+   "year": 1974,
+   "hours": 1970.466
+  },
+  {
+   "year": 1975,
+   "hours": 1953.723
+  },
+  {
+   "year": 1976,
+   "hours": 1955.9
+  },
+  {
+   "year": 1977,
+   "hours": 1947.241
+  },
+  {
+   "year": 1978,
+   "hours": 1936.264
+  },
+  {
+   "year": 1979,
+   "hours": 1930.381
+  },
+  {
+   "year": 1980,
+   "hours": 1919.06
+  },
+  {
+   "year": 1981,
+   "hours": 1908.495
+  },
+  {
+   "year": 1982,
+   "hours": 1900.508
+  },
+  {
+   "year": 1983,
+   "hours": 1899.166
+  },
+  {
+   "year": 1984,
+   "hours": 1898.629
+  },
+  {
+   "year": 1985,
+   "hours": 1893.734
+  },
+  {
+   "year": 1986,
+   "hours": 1889.026
+  },
+  {
+   "year": 1987,
+   "hours": 1888.474
+  },
+  {
+   "year": 1988,
+   "hours": 1888.775
+  },
+  {
+   "year": 1989,
+   "hours": 1885.296
+  },
+  {
+   "year": 1990,
+   "hours": 1871.605
+  },
+  {
+   "year": 1991,
+   "hours": 1860.982
+  },
+  {
+   "year": 1992,
+   "hours": 1857.242
+  },
+  {
+   "year": 1993,
+   "hours": 1851.836
+  },
+  {
+   "year": 1994,
+   "hours": 1858.876
+  },
+  {
+   "year": 1995,
+   "hours": 1850.927
+  },
+  {
+   "year": 1996,
+   "hours": 1855.037
+  },
+  {
+   "year": 1997,
+   "hours": 1855.843
+  },
+  {
+   "year": 1998,
+   "hours": 1846.558
+  },
+  {
+   "year": 1999,
+   "hours": 1847.555
+  },
+  {
+   "year": 2000,
+   "hours": 1837.404
+  },
+  {
+   "year": 2001,
+   "hours": 1823.728
+  },
+  {
+   "year": 2002,
+   "hours": 1822.319
+  },
+  {
+   "year": 2003,
+   "hours": 1813.49
+  },
+  {
+   "year": 2004,
+   "hours": 1812.429
+  },
+  {
+   "year": 2005,
+   "hours": 1822.808
+  },
+  {
+   "year": 2006,
+   "hours": 1824.256
+  },
+  {
+   "year": 2007,
+   "hours": 1821.155
+  },
+  {
+   "year": 2008,
+   "hours": 1815.587
+  },
+  {
+   "year": 2009,
+   "hours": 1789.352
+  },
+  {
+   "year": 2010,
+   "hours": 1795.965
+  },
+  {
+   "year": 2011,
+   "hours": 1797.668
+  },
+  {
+   "year": 2012,
+   "hours": 1796.727
+  },
+  {
+   "year": 2013,
+   "hours": 1791.696
+  },
+  {
+   "year": 2014,
+   "hours": 1790.784
+  },
+  {
+   "year": 2015,
+   "hours": 1789.607
+  },
+  {
+   "year": 2016,
+   "hours": 1787.069
+  },
+  {
+   "year": 2017,
+   "hours": 1779.478
+  },
+  {
+   "year": 2018,
+   "hours": 1774.946
+  },
+  {
+   "year": 2019,
+   "hours": 1765.794
+  },
+  {
+   "year": 2020,
+   "hours": 1686.561
+  },
+  {
+   "year": 2021,
+   "hours": 1740.558
+  },
+  {
+   "year": 2022,
+   "hours": 1748.95
+  },
+  {
+   "year": 2023,
+   "hours": 1745.031
+  },
+  {
+   "year": 2024,
+   "hours": 1741.13
+  },
+  {
+   "year": 2025,
+   "hours": 1736.12891474911
+  }
+ ],
+ "not": "Average annual hours actually worked per worker; not hours per person of working age, not a measure of productivity, and the latest year differs by country."
+}

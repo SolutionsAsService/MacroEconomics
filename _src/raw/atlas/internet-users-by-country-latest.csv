@@ -1,0 +1,215 @@
+iso3,country,region,income_group,internet_users_year,internet_users_pct,mobile_subscriptions_year,mobile_subscriptions_per_100,fixed_broadband_year,fixed_broadband_per_100
+AFG,Afghanistan,"Middle East, North Africa, Afghanistan & Pakistan",Low income,2024,16.095,2024,60.0991,2023,0.0800873
+ALB,Albania,Europe & Central Asia,Upper middle income,2024,85.8639,2024,89.1329,2024,24.8816
+DZA,Algeria,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,2024,77.4178,2024,115.457,2024,13.3173
+ASM,American Samoa,East Asia & Pacific,High income,,,2004,3.96001,,
+AND,Andorra,Europe & Central Asia,High income,2024,94.3976,2024,155.692,2024,52.3554
+AGO,Angola,Sub-Saharan Africa,Lower middle income,2024,40.7048,2024,69.7039,2024,0.362845
+ATG,Antigua and Barbuda,Latin America & Caribbean,High income,2024,72.7304,2022,200.541,2022,10.6818
+ARG,Argentina,Latin America & Caribbean,Upper middle income,2024,89.6672,2024,140.235,2024,26.0976
+ARM,Armenia,Europe & Central Asia,Upper middle income,2024,81.3393,2024,134.887,2024,20.3091
+ABW,Aruba,Latin America & Caribbean,High income,2017,97.17,2022,130.648,2022,17.4862
+AUS,Australia,East Asia & Pacific,High income,2024,96.1314,2024,112.581,2024,36.4788
+AUT,Austria,Europe & Central Asia,High income,2025,91.9257,2024,124.459,2024,30.1278
+AZE,Azerbaijan,Europe & Central Asia,Upper middle income,2025,90.8,2024,109.543,2024,21.7534
+BHS,"Bahamas, The",Latin America & Caribbean,High income,2024,92.4727,2024,96.6799,2024,25.268
+BHR,Bahrain,"Middle East, North Africa, Afghanistan & Pakistan",High income,2024,100,2024,159.536,2024,16.9916
+BGD,Bangladesh,South Asia,Lower middle income,2024,53.4217,2024,108.077,2024,8.08931
+BRB,Barbados,Latin America & Caribbean,High income,2024,70.3647,2022,114.581,2022,37.4843
+BLR,Belarus,Europe & Central Asia,Upper middle income,2024,94.2618,2024,131.123,2024,36.2627
+BEL,Belgium,Europe & Central Asia,High income,2024,95.7758,2024,103.905,2024,44.2322
+BLZ,Belize,Latin America & Caribbean,Upper middle income,2024,80.0058,2022,67.175,2022,9.75386
+BEN,Benin,Sub-Saharan Africa,Lower middle income,2024,33.9838,2024,125.941,2024,0.277382
+BMU,Bermuda,North America,High income,2017,98.37,2024,96.6768,2024,51.3027
+BTN,Bhutan,South Asia,Lower middle income,2024,91.2774,2024,99.7577,2024,2.92069
+BOL,Bolivia,Latin America & Caribbean,Lower middle income,2024,79.7047,2024,98.0288,2024,12.0711
+BIH,Bosnia and Herzegovina,Europe & Central Asia,Upper middle income,2024,86.1009,2024,121.232,2024,29.3909
+BWA,Botswana,Sub-Saharan Africa,Upper middle income,2024,57.4595,2024,164,2024,7.44096
+BRA,Brazil,Latin America & Caribbean,Upper middle income,2024,84.4635,2024,101.927,2024,24.0792
+VGB,British Virgin Islands,Latin America & Caribbean,High income,2017,77.7043,2024,93.1317,2024,24.912
+BRN,Brunei Darussalam,East Asia & Pacific,High income,2024,96.2983,2024,118.131,2024,21.1771
+BGR,Bulgaria,Europe & Central Asia,High income,2024,82.439,2024,118.067,2023,37.0236
+BFA,Burkina Faso,Sub-Saharan Africa,Low income,2024,28.2527,2024,116.59,2024,0.85136
+BDI,Burundi,Sub-Saharan Africa,Low income,2024,8.596,2023,63.1631,2023,0.0203441
+CPV,Cabo Verde,Sub-Saharan Africa,Upper middle income,2024,74.7352,2024,111.841,2024,8.30537
+KHM,Cambodia,East Asia & Pacific,Lower middle income,2024,68.4753,2024,116.092,2024,4.14566
+CMR,Cameroon,Sub-Saharan Africa,Lower middle income,2024,46.2588,2024,108.213,2022,2.12862
+CAN,Canada,North America,High income,2024,94.3533,2024,94.106,2024,42.5238
+CYM,Cayman Islands,Latin America & Caribbean,High income,2017,81.0677,2022,139.315,2022,56.3604
+CAF,Central African Republic,Sub-Saharan Africa,Low income,2024,13.7825,2022,38.8218,2022,0.0160846
+TCD,Chad,Sub-Saharan Africa,Low income,2024,12.6269,2024,72.929,2024,0
+CHL,Chile,Latin America & Caribbean,High income,2024,95.5902,2024,132.66,2024,23.7314
+CHN,China,East Asia & Pacific,Upper middle income,2025,91.6,2024,131.754,2024,47.1934
+COL,Colombia,Latin America & Caribbean,Upper middle income,2024,79.3454,2024,174.094,2024,17.2244
+COM,Comoros,Sub-Saharan Africa,Lower middle income,2024,32.5175,2023,109.856,2023,0.387941
+COD,"Congo, Dem. Rep.",Sub-Saharan Africa,Low income,2024,19.6735,2024,58.5322,2024,0.0320289
+COG,"Congo, Rep.",Sub-Saharan Africa,Lower middle income,2024,47.2516,2024,95.5319,2023,1.26798
+CRI,Costa Rica,Latin America & Caribbean,High income,2024,87.1702,2024,136.025,2024,23.2877
+CIV,Cote d'Ivoire,Sub-Saharan Africa,Lower middle income,2024,41.4322,2024,183.876,2024,1.60153
+HRV,Croatia,Europe & Central Asia,High income,2024,83.6324,2024,121.733,2024,29.5997
+CUB,Cuba,Latin America & Caribbean,Upper middle income,2024,70.477,2024,72.93,2024,3.08298
+CUW,Curacao,Latin America & Caribbean,High income,2017,68.1272,2023,93.7976,2023,31.5127
+CYP,Cyprus,Europe & Central Asia,High income,2024,89.601,2024,156.218,2024,37.5627
+CZE,Czechia,Europe & Central Asia,High income,2024,87.6878,2024,126.6,2024,38.8656
+DNK,Denmark,Europe & Central Asia,High income,2024,99.7692,2024,126.687,2024,43.3933
+DJI,Djibouti,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2024,65.2989,2023,48.4505,2023,1.47206
+DMA,Dominica,Latin America & Caribbean,Upper middle income,2024,82.0469,2022,85.1899,2022,20.8601
+DOM,Dominican Republic,Latin America & Caribbean,Upper middle income,2024,91.0022,2024,93.7096,2024,11.2046
+ECU,Ecuador,Latin America & Caribbean,Upper middle income,2024,77.1727,2024,101.598,2024,17.2464
+EGY,"Egypt, Arab Rep.","Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2024,74.6484,2024,97.1295,2024,11.6871
+SLV,El Salvador,Latin America & Caribbean,Upper middle income,2024,66.4777,2024,176.517,2024,12.4641
+GNQ,Equatorial Guinea,Sub-Saharan Africa,Upper middle income,2024,63.2993,2022,49.538,2022,0.100691
+ERI,Eritrea,Sub-Saharan Africa,Low income,2020,14.3494,2022,59.1248,2022,0.165393
+EST,Estonia,Europe & Central Asia,High income,2024,92.238,2024,151.132,2024,35.3527
+SWZ,Eswatini,Sub-Saharan Africa,Lower middle income,2024,63.4031,2024,139.833,2024,2.50655
+ETH,Ethiopia,Sub-Saharan Africa,Low income,2024,21.9413,2024,65.0825,2024,0.593917
+FRO,Faroe Islands,Europe & Central Asia,High income,2017,97.582,2022,105.804,2022,34.5874
+FJI,Fiji,East Asia & Pacific,Upper middle income,2024,74.7052,2024,574.152,2024,1.8001
+FIN,Finland,Europe & Central Asia,High income,2024,93.7241,2024,125.861,2024,36.4765
+FRA,France,Europe & Central Asia,High income,2024,88.6538,2023,116.688,2024,48.9252
+PYF,French Polynesia,East Asia & Pacific,High income,2017,72.7039,2023,118.778,2023,35.5534
+GAB,Gabon,Sub-Saharan Africa,Upper middle income,2024,68.7209,2024,125.337,2024,4.6941
+GMB,"Gambia, The",Sub-Saharan Africa,Low income,2024,49.4943,2024,126.244,2024,0.518553
+GEO,Georgia,Europe & Central Asia,Upper middle income,2024,83.7986,2024,161.202,2024,30.4158
+DEU,Germany,Europe & Central Asia,High income,2024,93.5,2024,129.151,2024,45.6069
+GHA,Ghana,Sub-Saharan Africa,Lower middle income,2024,72.1757,2024,113.648,2024,0.664729
+GIB,Gibraltar,Europe & Central Asia,High income,2016,94.4445,2022,97.6043,2022,60.9748
+GRC,Greece,Europe & Central Asia,High income,2024,86.2697,2024,113.598,2024,44.676
+GRL,Greenland,Europe & Central Asia,High income,2017,69.4825,2022,118.637,2022,31.9843
+GRD,Grenada,Latin America & Caribbean,Upper middle income,2024,70.1616,2022,95.7592,2022,29.7674
+GUM,Guam,East Asia & Pacific,High income,2017,80.5055,2004,59.8254,2022,1.83921
+GTM,Guatemala,Latin America & Caribbean,Upper middle income,2024,60.2214,2024,112.521,2024,5.33792
+GIN,Guinea,Sub-Saharan Africa,Lower middle income,2024,33.3047,2023,97.8795,2022,0.00627529
+GNB,Guinea-Bissau,Sub-Saharan Africa,Low income,2024,29.7774,2024,147.198,2024,0.386081
+GUY,Guyana,Latin America & Caribbean,High income,2024,83.0008,2022,112.565,2022,12.9356
+HTI,Haiti,Latin America & Caribbean,Lower middle income,2024,47.8614,2022,65.1889,2022,0.306791
+HND,Honduras,Latin America & Caribbean,Lower middle income,2024,58.6227,2024,70.9397,2024,4.57915
+HKG,"Hong Kong SAR, China",East Asia & Pacific,High income,2024,95.7554,2024,364.849,2024,40.2724
+HUN,Hungary,Europe & Central Asia,High income,2024,93.779,2024,104.581,2024,37.5423
+ISL,Iceland,Europe & Central Asia,High income,2024,98.2092,2024,120.928,2024,37.5243
+IND,India,South Asia,Lower middle income,2025,70,2024,79.3527,2024,3.15046
+IDN,Indonesia,East Asia & Pacific,Upper middle income,2024,72.7808,2024,122.515,2024,4.92197
+IRN,"Iran, Islamic Rep.","Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,2024,85.3404,2024,174.066,2024,12.0604
+IRQ,Iraq,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,2024,81.4745,2024,100.08,2024,17.6333
+IRL,Ireland,Europe & Central Asia,High income,2024,97.1877,2024,112.639,2024,32.3024
+ISR,Israel,"Middle East, North Africa, Afghanistan & Pakistan",High income,2024,88.1824,2024,177.393,2024,29.1837
+ITA,Italy,Europe & Central Asia,High income,2024,89.2207,2024,132.575,2024,31.7808
+JAM,Jamaica,Latin America & Caribbean,Upper middle income,2024,90.1087,2024,117.694,2024,15.9816
+JPN,Japan,East Asia & Pacific,High income,2024,85.5415,2023,178.432,2023,38.6312
+JOR,Jordan,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,2024,95.6224,2024,69.6426,2024,7.01801
+KAZ,Kazakhstan,Europe & Central Asia,Upper middle income,2024,93.3917,2024,127.085,2024,15.3162
+KEN,Kenya,Sub-Saharan Africa,Lower middle income,2024,34.9762,2024,126.478,2024,3.04383
+KIR,Kiribati,East Asia & Pacific,Lower middle income,2024,89.4403,2024,53.5244,2024,0.0349396
+PRK,"Korea, Dem. People's Rep.",East Asia & Pacific,Low income,2004,0,2022,24.1311,,
+KOR,"Korea, Rep.",East Asia & Pacific,High income,2024,97.8956,2024,172.52,2024,47.8015
+XKX,Kosovo,Europe & Central Asia,Upper middle income,2018,89.443,2022,34.5402,,
+KWT,Kuwait,"Middle East, North Africa, Afghanistan & Pakistan",High income,2025,100,2023,167.684,2023,1.01366
+KGZ,Kyrgyz Republic,Europe & Central Asia,Lower middle income,2024,92.0286,2024,107.492,2024,7.79696
+LAO,Lao PDR,East Asia & Pacific,Lower middle income,2024,65.5927,2023,64.7588,2023,2.72021
+LVA,Latvia,Europe & Central Asia,High income,2024,92.7076,2024,121.262,2024,25.7543
+LBN,Lebanon,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2024,80.634,2022,74.0148,2022,7.29167
+LSO,Lesotho,Sub-Saharan Africa,Lower middle income,2024,51.7966,2024,70.328,2024,0.379435
+LBR,Liberia,Sub-Saharan Africa,Low income,2024,32.2336,2022,32.0639,2022,0.274673
+LBY,Libya,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,2024,81.9545,2022,192.973,2022,4.51841
+LIE,Liechtenstein,Europe & Central Asia,High income,2024,98.2642,2024,128.901,2024,50.005
+LTU,Lithuania,Europe & Central Asia,High income,2024,89.1612,2024,138.729,2024,27.846
+LUX,Luxembourg,Europe & Central Asia,High income,2025,99.129,2023,144.475,2024,40.3175
+MAC,"Macao SAR, China",East Asia & Pacific,High income,2024,89.8264,2024,201.137,2024,29.8554
+MDG,Madagascar,Sub-Saharan Africa,Low income,2024,18.6779,2023,75.4563,2023,0.124487
+MWI,Malawi,Sub-Saharan Africa,Low income,2024,18.9616,2024,69.2605,2024,0.0863854
+MYS,Malaysia,East Asia & Pacific,Upper middle income,2024,98.0206,2024,139.665,2024,13.5464
+MDV,Maldives,South Asia,Upper middle income,2024,85.24,2024,148.137,2024,19.649
+MLI,Mali,Sub-Saharan Africa,Low income,2024,36.8015,2022,112.12,2022,0.77422
+MLT,Malta,"Middle East, North Africa, Afghanistan & Pakistan",High income,2024,93.8603,2024,142.07,2024,44.5068
+MHL,Marshall Islands,East Asia & Pacific,Upper middle income,2024,65.9158,2022,39.7061,2022,2.35048
+MRT,Mauritania,Sub-Saharan Africa,Lower middle income,2024,45.7794,2024,92.0749,2024,0.946513
+MUS,Mauritius,Sub-Saharan Africa,Upper middle income,2024,73.3079,2024,172.684,2024,27.9743
+MEX,Mexico,Latin America & Caribbean,Upper middle income,2024,83.1223,2024,116.487,2024,21.7367
+FSM,"Micronesia, Fed. Sts.",East Asia & Pacific,Upper middle income,2024,39.5236,2022,19.9886,2022,5.81819
+MDA,Moldova,Europe & Central Asia,Upper middle income,2024,77.3688,2024,120.083,2024,29.6324
+MCO,Monaco,Europe & Central Asia,High income,2024,99.0449,2024,107.401,2024,55.6781
+MNG,Mongolia,East Asia & Pacific,Upper middle income,2024,85.1235,2024,140.67,2024,15.7837
+MNE,Montenegro,Europe & Central Asia,Upper middle income,2024,88.8826,2024,221.687,2024,32.3054
+MAR,Morocco,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2024,91.2,2024,153.057,2024,7.30282
+MOZ,Mozambique,Sub-Saharan Africa,Low income,2024,20.5273,2024,49.5048,2024,0.142
+MMR,Myanmar,East Asia & Pacific,Lower middle income,2020,45.4477,2024,114.329,2024,2.86966
+NAM,Namibia,Sub-Saharan Africa,Lower middle income,2024,64.8746,2024,85.1649,2024,2.83463
+NRU,Naoero,East Asia & Pacific,High income,2024,83.0117,2022,87.1706,2022,9.95678
+NPL,Nepal,South Asia,Lower middle income,2024,46.3219,2024,99.8471,2024,10.0656
+NLD,Netherlands,Europe & Central Asia,High income,2024,97.0068,2024,128.539,2024,42.9782
+NCL,New Caledonia,East Asia & Pacific,High income,2017,82.0058,2022,91.6764,2022,19.3729
+NZL,New Zealand,East Asia & Pacific,High income,2024,93.5193,2024,130.093,2024,38.0483
+NIC,Nicaragua,Latin America & Caribbean,Lower middle income,2024,61.3955,2024,105.961,2024,5.77624
+NER,Niger,Sub-Saharan Africa,Low income,2024,15.5576,2024,60.594,2024,0.111274
+NGA,Nigeria,Sub-Saharan Africa,Lower middle income,2024,41.2114,2024,70.7619,2024,0.0787379
+MKD,North Macedonia,Europe & Central Asia,Upper middle income,2025,93.1,2024,108.387,2024,29.8922
+MNP,Northern Mariana Islands,East Asia & Pacific,High income,,,2004,32.0216,,
+NOR,Norway,Europe & Central Asia,High income,2024,99,2024,109.349,2024,45.1633
+OMN,Oman,"Middle East, North Africa, Afghanistan & Pakistan",High income,2024,95.2517,2024,120.611,2024,11.0648
+PAK,Pakistan,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2024,57.253,2024,76.8545,2024,1.46559
+PLW,Palau,East Asia & Pacific,High income,2024,83.9255,2023,135.387,2023,7.33345
+PAN,Panama,Latin America & Caribbean,High income,2024,72.7715,2023,156.587,2023,18.1341
+PNG,Papua New Guinea,East Asia & Pacific,Lower middle income,2024,18.8116,2024,38.7652,2024,0.232591
+PRY,Paraguay,Latin America & Caribbean,Upper middle income,2024,81.5781,2023,126.605,2023,12.8836
+PER,Peru,Latin America & Caribbean,Upper middle income,2024,81.9571,2024,124.624,2024,11.6789
+PHL,Philippines,East Asia & Pacific,Upper middle income,2024,67.263,2024,115.299,2024,7.13893
+POL,Poland,Europe & Central Asia,High income,2024,88.585,2024,138.016,2024,25.3613
+PRT,Portugal,Europe & Central Asia,High income,2024,88.487,2024,124.13,2024,45.2439
+PRI,Puerto Rico (US),Latin America & Caribbean,High income,2022,87.2918,2024,126.426,2024,27.9891
+QAT,Qatar,"Middle East, North Africa, Afghanistan & Pakistan",High income,2024,98.0854,2024,153.612,2024,11.8175
+ROU,Romania,Europe & Central Asia,High income,2024,91.2905,2024,119.805,2024,35.7996
+RUS,Russian Federation,Europe & Central Asia,High income,2024,94.365,2024,186.104,2024,27.1334
+RWA,Rwanda,Sub-Saharan Africa,Low income,2024,31.7033,2024,93.2015,2024,0.595648
+WSM,Samoa,East Asia & Pacific,Upper middle income,2014,21.2,2022,62.3987,2022,0.877539
+SMR,San Marino,Europe & Central Asia,High income,2024,97.3522,2022,120.27,2022,35.7876
+STP,Sao Tome and Principe,Sub-Saharan Africa,Lower middle income,2024,59.1176,2024,62.4367,2024,2.99402
+SAU,Saudi Arabia,"Middle East, North Africa, Afghanistan & Pakistan",High income,2024,100,2024,159.541,2024,44.0706
+SEN,Senegal,Sub-Saharan Africa,Lower middle income,2024,60.1178,2024,123.894,2024,4.03829
+SRB,Serbia,Europe & Central Asia,Upper middle income,2024,87.6907,2024,123.822,2024,33.3747
+SYC,Seychelles,Sub-Saharan Africa,High income,2024,87.818,2024,125.617,2024,31.5969
+SLE,Sierra Leone,Sub-Saharan Africa,Low income,2024,25.105,2022,107.882,2021,0.00227312
+SGP,Singapore,East Asia & Pacific,High income,2024,94.3776,2024,170.783,2024,27.8137
+SXM,Sint Maarten (Dutch part),Latin America & Caribbean,High income,,,2022,205.373,,
+SVK,Slovak Republic,Europe & Central Asia,High income,2024,89.8251,2024,139.968,2024,33.8136
+SVN,Slovenia,Europe & Central Asia,High income,2024,90.7636,2024,130.861,2024,34.2333
+SLB,Solomon Islands,East Asia & Pacific,Lower middle income,2024,29.0407,2022,62.0735,2022,0.107033
+SOM,"Somalia, Fed. Rep.",Sub-Saharan Africa,Low income,2024,27.9402,2023,53.958,2023,0.722963
+ZAF,South Africa,Sub-Saharan Africa,Upper middle income,2024,78.3576,2024,179.336,2024,5.34791
+SSD,South Sudan,Sub-Saharan Africa,Low income,2019,6.671,2023,46.6152,2023,0.00174165
+ESP,Spain,Europe & Central Asia,High income,2024,95.7575,2024,130.261,2024,39.2338
+LKA,Sri Lanka,South Asia,Upper middle income,2024,54.59,2024,132.549,2024,8.46827
+KNA,St. Kitts and Nevis,Latin America & Caribbean,High income,2024,76.884,2023,118.893,2022,46.7447
+LCA,St. Lucia,Latin America & Caribbean,Upper middle income,2024,68.205,2022,98.6676,2022,13.5719
+VCT,St. Vincent and the Grenadines,Latin America & Caribbean,Upper middle income,2024,76.1901,2024,108.355,2024,29.4605
+SDN,Sudan,Sub-Saharan Africa,Low income,2017,18.6,2022,70.2084,2022,0.0604394
+SUR,Suriname,Latin America & Caribbean,Upper middle income,2023,87.4,2024,142.123,2024,18.7524
+SWE,Sweden,Europe & Central Asia,High income,2025,95.7663,2024,140.687,2024,40.6157
+CHE,Switzerland,Europe & Central Asia,High income,2025,97.321,2024,129.471,2024,47.0198
+SYR,Syrian Arab Republic,"Middle East, North Africa, Afghanistan & Pakistan",Low income,2018,33.77,2024,71.2231,2023,6.86125
+TJK,Tajikistan,Europe & Central Asia,Lower middle income,2024,55.7934,2023,76.2159,2023,0.983936
+TZA,Tanzania,Sub-Saharan Africa,Lower middle income,2024,31.1621,2024,126.559,2024,0.246433
+THA,Thailand,East Asia & Pacific,Upper middle income,2024,90.8672,2024,160.639,2024,14.887
+TLS,Timor-Leste,East Asia & Pacific,Lower middle income,2021,35.042,2024,116.382,2024,0.00599727
+TGO,Togo,Sub-Saharan Africa,Lower middle income,2024,39.4832,2024,80.8036,2024,1.41538
+TON,Tonga,East Asia & Pacific,Upper middle income,2024,67.4417,2022,61.7258,2022,8.17387
+TTO,Trinidad and Tobago,Latin America & Caribbean,High income,2024,82.1599,2024,118.787,2024,27.0294
+TUN,Tunisia,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2024,76.5,2024,117.607,2024,14.9742
+TUR,Turkiye,Europe & Central Asia,Upper middle income,2025,89.7702,2024,107.827,2024,23.4317
+TKM,Turkmenistan,Europe & Central Asia,Upper middle income,2016,17.9903,2021,88.1929,2022,5.21711
+TCA,Turks and Caicos Islands,Latin America & Caribbean,High income,,,2004,109.752,,
+TUV,Tuvalu,East Asia & Pacific,Upper middle income,2017,35.2,2022,98.8591,2022,4.52362
+UGA,Uganda,Sub-Saharan Africa,Low income,2024,8.94983,2024,83.165,2024,0.207613
+UKR,Ukraine,Europe & Central Asia,Upper middle income,2024,82.4749,2023,133.38,2024,21.6539
+ARE,United Arab Emirates,"Middle East, North Africa, Afghanistan & Pakistan",High income,2024,100,2024,203.206,2024,40.8401
+GBR,United Kingdom,Europe & Central Asia,High income,2024,95.4721,2024,121.643,2024,42.1648
+USA,United States,North America,High income,2024,94.6938,2024,113.19,2024,38.8572
+URY,Uruguay,Latin America & Caribbean,High income,2024,91.9911,2024,145.502,2024,33.044
+UZB,Uzbekistan,Europe & Central Asia,Lower middle income,2024,89.5055,2024,110.492,2024,34.7381
+VUT,Vanuatu,East Asia & Pacific,Lower middle income,2015,22.3514,2023,89.2943,2024,1.15566
+VEN,"Venezuela, RB",Latin America & Caribbean,Lower middle income,2024,76.6789,2024,71.0076,2024,12.9447
+VNM,Viet Nam,East Asia & Pacific,Upper middle income,2024,84.15,2024,127.606,2024,23.7113
+VIR,Virgin Islands (U.S.),Latin America & Caribbean,High income,2017,64.3775,2022,91.462,2022,10.0662
+PSE,West Bank and Gaza,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2023,86.6377,2023,76.6919,2024,8.16158
+YEM,"Yemen, Rep.","Middle East, North Africa, Afghanistan & Pakistan",Low income,2019,17.491,2023,50.8938,2022,1.27124
+ZMB,Zambia,Sub-Saharan Africa,Lower middle income,2024,17.101,2024,108.705,2024,0.789798
+ZWE,Zimbabwe,Sub-Saharan Africa,Lower middle income,2024,41.6428,2024,94.2452,2024,1.93865

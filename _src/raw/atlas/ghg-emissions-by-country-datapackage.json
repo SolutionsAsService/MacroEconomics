@@ -1,0 +1,103 @@
+{
+  "name": "ghg-emissions-by-country",
+  "title": "Greenhouse Gas and Fossil CO2 Emissions by Country (Global Carbon Budget 2026 and EDGAR 2026)",
+  "description": "Annual greenhouse gas emissions by country from two sources, kept as separate tables with their own definitions. (1) Global Carbon Budget 2026 national fossil CO2 emissions in million tonnes of CO2 (MtCO2): territorial emissions 1850-2025 for 219 country and territory entries plus the world, the EU27 and international aviation and shipping, and consumption-based emissions and transfers 1990-2024 for 119 countries and the EU27, and 2003-2024 for Norway. Fossil fuels and cement only; land-use change (LULUCF) excluded. (2) EDGAR_2026_GHG (European Commission, JRC) methane (CH4), nitrous oxide (N2O) and fluorinated gases (F-gases) for 208 country and territory entries (a few combined, such as France and Monaco) plus the world, the EU27 and international aviation and shipping, 1970-2025, in million tonnes of CO2-equivalent using 100-year global warming potentials from the IPCC Fifth Assessment Report (AR5); LULUCF excluded. EDGAR's CO2 is not included because its fuel-combustion part (IEA-EDGAR CO2) is licensed CC BY-NC-ND 4.0. Replaces nothing: the older core dataset co2-fossil-by-nation is CDIAC-FF data covering 1751-2020.",
+  "status": "structured",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0. Global Carbon Budget 2026 national fossil emissions: ICOS Carbon Portal data licence (CC BY 4.0) for the GCB 2026 supplemental data, and CC BY 4.0 on the Zenodo record of the GCP fossil CO2 dataset 2026v11. EDGAR CH4, N2O and F-gases: \"Unless otherwise noted, all material owned by the European Union is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence.\" Credit: Global Carbon Project, Global Carbon Budget 2026 (Friedlingstein et al., 2026); European Commission, JRC, EDGAR Community GHG database, version EDGAR_2026_GHG (2026). Changes: reshaped, MtC converted to MtCO2, EDGAR sectors summed by gas.",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Global Carbon Project, Global Carbon Budget 2026: National fossil carbon emissions v2026 (National_Fossil_Carbon_Emissions_2026_v0.1.xlsx), GCB data hub",
+      "path": "https://globalcarbonbudget.org/data-hub/the-latest-gcb-data-2026/"
+    },
+    {
+      "title": "Global Carbon Project, Supplemental data of Global Carbon Budget 2026, ICOS Carbon Portal, doi:10.18160/GCP-2026 (same file, licence CC BY 4.0)",
+      "path": "https://meta.icos-cp.eu/objects/Zwy3Vk45XdhwcM2gGmo2QuPw"
+    },
+    {
+      "title": "Andrew, R. M. and Peters, G. P.: The Global Carbon Project's fossil CO2 emissions dataset, 2026v11, Zenodo, doi:10.5281/zenodo.23667912 (used for ISO codes and to cross-check territorial values)",
+      "path": "https://zenodo.org/records/23667912"
+    },
+    {
+      "title": "European Commission, Joint Research Centre (JRC), EDGAR Community GHG database, version EDGAR_2026_GHG: GHG emissions of all world countries, 2026 report, data file EDGAR_2026_GHG_booklet_2026.xlsx",
+      "path": "https://edgar.jrc.ec.europa.eu/report_2026"
+    },
+    {
+      "title": "EDGAR_2026_GHG dataset page (definitions and conditions of use)",
+      "path": "https://edgar.jrc.ec.europa.eu/dataset_ghg2026"
+    }
+  ],
+  "upkeep": { "mode": "frozen", "snapshot": "2026-11-29" },
+  "resources": [
+    {
+      "path": "data/gcb-fossil-co2.csv",
+      "name": "gcb-fossil-co2",
+      "title": "Fossil CO2 emissions by country: territorial, consumption-based and transfers (Global Carbon Budget 2026), MtCO2",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          { "name": "country", "type": "string", "description": "Country or territory as named by the Global Carbon Budget, or World, EU27, International Aviation, International Shipping, Statistical Difference." },
+          { "name": "iso3", "type": "string", "description": "Country code supplied by the GCP fossil CO2 dataset 2026v11, generally ISO 3166-1 alpha-3. Kosovo uses the source-specific code KSV. Empty for aggregate and international-transport rows." },
+          { "name": "type", "type": "string", "description": "country; world (includes international aviation and shipping); group (EU27, 27 current members, for all years); international transport (bunker fuels, not assigned to any country); statistical difference (the GCB's published statistical-difference series, retained as supplied rather than recomputed from this table)." },
+          { "name": "year", "type": "integer", "description": "Calendar year." },
+          { "name": "territorial_mtco2", "type": "number", "description": "Fossil CO2 emitted within the territory, in million tonnes of CO2. GCB: \"National estimates include emissions from fossil fuel combustion and oxidation and cement production and excludes emissions from bunker fuels.\" Also excludes international bunker fuels (shown as separate rows) and land-use change. GCB value in MtC x 3.664, rounded to 3 decimals. 1850-2025. CO2 mass; no GWP weighting is applied (the AR5 GWP-100 basis applies only to the EDGAR resource)." },
+          { "name": "consumption_mtco2", "type": "number", "description": "Consumption-based fossil CO2, in million tonnes of CO2: territorial emissions minus those embodied in exports plus those embodied in imports (Peters et al. 2011 method). GCB value in MtC x 3.664. 1990-2024 for 119 countries and the EU27, and 2003-2024 for Norway; for World and international transport the GCB sets it equal to territorial (to 2025). Empty where not estimated." },
+          { "name": "transfers_mtco2", "type": "number", "description": "Emissions transfers: values from the GCB's \"Emissions Transfers\" sheet, converted from MtC to MtCO2 without changing their sign. The workbook gives no formula. In 4,188 of the 4,365 country-years that have all three values they equal territorial minus consumption within rounding, so a positive value generally means a net exporter of embodied emissions. The other 177 differ, for example China 2024: transfers 1,421.876 against territorial minus consumption 1,508.456. Source values are retained as supplied; calculate the balance from the territorial and consumption columns when that is the quantity needed." }
+        ],
+        "primaryKey": ["country", "year"]
+      }
+    },
+    {
+      "path": "data/edgar-non-co2-ghg.csv",
+      "name": "edgar-non-co2-ghg",
+      "title": "Methane, nitrous oxide and F-gas emissions by country (EDGAR 2026), Mt CO2-equivalent (GWP-100, AR5)",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          { "name": "country", "type": "string", "description": "Country or territory as named by EDGAR, or World (EDGAR's GLOBAL TOTAL), EU27, International Aviation, International Shipping." },
+          { "name": "edgar_code", "type": "string", "description": "EDGAR country code: ISO 3166-1 alpha-3 for most countries, with EDGAR's own groupings for a few (for example FRA is France and Monaco, SCG is Serbia and Montenegro, ANT is Curaçao). Empty for rows that are not a country." },
+          { "name": "type", "type": "string", "description": "country; world (includes international aviation and shipping); group (EU27); international transport." },
+          { "name": "year", "type": "integer", "description": "Calendar year, 1970-2025." },
+          { "name": "ch4_mtco2e", "type": "number", "description": "Methane, million tonnes of CO2-equivalent using the 100-year global warming potential from the IPCC Fifth Assessment Report (AR5) as applied by EDGAR, summed over EDGAR's eight sectors, rounded to 3 decimals. Excludes LULUCF, large-scale biomass burning and wildfires." },
+          { "name": "n2o_mtco2e", "type": "number", "description": "Nitrous oxide, million tonnes of CO2-equivalent (IPCC AR5 GWP-100 as applied by EDGAR), summed over sectors. Same exclusions." },
+          { "name": "fgases_mtco2e", "type": "number", "description": "Fluorinated gases, million tonnes of CO2-equivalent (IPCC AR5 GWP-100), from the Processes sector only, as published by EDGAR in its 2026 report data file (which runs from 1970; EDGAR's separate F-gas files start in 1990). Empty where EDGAR gives none." }
+        ],
+        "primaryKey": ["country", "year"]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "fossil-co2-top-emitters",
+      "title": "Territorial fossil CO2 emissions, China, US, EU27, India, 1950-2025 (MtCO2, Global Carbon Budget 2026)",
+      "resources": ["gcb-fossil-co2"],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          { "filter": { "field": "country", "oneOf": ["China", "USA", "EU27", "India"] } },
+          { "filter": "datum.year >= 1950" }
+        ],
+        "mark": { "type": "line", "strokeWidth": 1.5 },
+        "encoding": {
+          "x": { "field": "year", "type": "quantitative", "axis": { "title": null, "format": "d" } },
+          "y": { "field": "territorial_mtco2", "type": "quantitative", "axis": { "title": "Million tonnes of CO2" } },
+          "color": { "field": "country", "type": "nominal", "title": null, "sort": ["China", "USA", "India", "EU27"] },
+          "tooltip": [
+            { "field": "country", "type": "nominal" },
+            { "field": "year", "type": "quantitative", "format": "d" },
+            { "field": "territorial_mtco2", "type": "quantitative", "format": ",.0f", "title": "MtCO2" }
+          ]
+        }
+      }
+    }
+  ]
+}

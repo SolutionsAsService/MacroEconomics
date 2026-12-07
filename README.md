@@ -17,6 +17,13 @@ Live at https://macroeconomics.shadw.app/ once deployed.
 | Crypto strategies | `funding.json` | eight strategies, each beside how it loses; not advice |
 | Market returns | `market_returns.json` | 99 annual US market returns from 1927 to 2025, the mean, the best and worst years, and the compounded dollar |
 | Gold | `gold_prices.json` | 192 annual gold prices from 1833 to 2025 in nominal US dollars per troy ounce |
+| Atlas | `atlas_index.json` | every page grouped and searchable, and the map from each dataset to the page that charts it |
+| Data files | — | the cleaned JSON behind every chart, grouped by section |
+| Gambling revenue | `atlas_gambling.json` | US operator win by state and vertical since 2018 |
+| Hours worked | `atlas_hours.json` | annual hours per worker in 45 countries, OECD average since 1970 |
+| Emissions | `atlas_emissions.json` | territorial fossil CO2 and EDGAR non-CO2 gases |
+| Internet users | `atlas_internet.json` | internet use as a share of population, by country and world |
+| HDI | `atlas_hdi.json` | UNDP Human Development Index and its companion indices since 1990 |
 | About the data | `repairs.json`, `macro_repairs.json` | every source, gap and repair |
 | Explorer | `macro_countries.json` | any of 216 countries, or two side by side: GDP, GDP per person, population, inflation, CO2 per person |
 | Economies | `macro_countries.json` | the 15 largest economies, shares of world GDP since 1960, rank movers, GDP per person |
@@ -41,7 +48,7 @@ The inherited files are kept unchanged in `_src/raw/`. Three of them could not b
 
 The inflation file holds only the World Bank's rows from Aruba to Bangladesh, and the ports file 287 of the 370 ranked ports. Completing them needs a fresh download from the World Bank.
 
-The repository before the 2026-12-07 expansion is on the branch `legacy-2026-12-07` (the earlier redesign is on `legacy-2026-10-30`).
+The repository before the 2026-12-07 atlas expansion is on the branch `legacy-2026-12-07-2` (earlier states: `legacy-2026-12-07`, `legacy-2026-10-30`).
 
 The wider-economy pages use open datasets from the World Bank, US EIA, BLS, NOAA, the Federal Reserve, Robert Shiller, the Global Carbon Project and Our World in Data (via the Open Knowledge Foundation's `datasets` repositories). `_src/fetch_macro.py` downloads them unchanged into `_src/raw/macro/` (the 7.6 MB daily exchange-rate file is not committed; rerun the fetch to get it), and `_src/clean_macro.py` writes `_src/data/macro_countries.json` and `macro_markets.json`. It never fills a gap; every repair is on the About the data page. Each source keeps its own licence (CC-BY-4.0 or PDDL).
 
@@ -67,6 +74,26 @@ The licences differ and are stated on each page and on the About page of the Nex
 Both series are in nominal US units: neither is inflation-adjusted. `_src/check_figures.py`
 recomputes every headline figure from the raw CSVs, not from the cleaned JSON.
 
+### Five atlas datasets and the page index
+
+`_src/fetch_atlas.py` downloads five more dataset repositories unchanged into `_src/raw/atlas/`;
+`_src/clean_atlas.py` computes `atlas_*.json` and `atlas_index.json` from the CSVs, and
+`_src/atlas_pages.py` builds five topic pages plus the two index pages. No value is filled or
+edited. Each page states its own source and licence, and what the figure is not:
+
+| Dataset | Licence | Source |
+|---|---|---|
+| us-gambling-revenue | PDDL-1.0 | US state gaming agencies |
+| hours-worked-by-country | OECD Terms of Use | OECD Data Explorer |
+| ghg-emissions-by-country | CC-BY-4.0 | Global Carbon Budget 2026 and EDGAR |
+| internet-users-by-country | ITU Website Terms of Use | ITU via the World Bank WDI API |
+| human-development-index | CC-BY-3.0 | UNDP Human Development Report Office |
+
+`atlas.html` is the index: all 33 pages grouped into six sections, a live filter, and a table
+linking each dataset to its cleaned JSON, licence, raw files and page. `datasets.html` lists the
+committed JSON data files. Every page's navigation now has an Atlas link and a third group for
+the five new datasets, so the site can be reached from anywhere.
+
 ## Building
 
 ```bash
@@ -76,6 +103,7 @@ python _src/fetch_world.py   # only to refresh the second wave; needs network
 python _src/clean_macro.py
 python _src/clean_world.py
 python _src/clean_market.py
+python _src/clean_atlas.py
 python _src/build.py
 python _src/check_figures.py
 ```
@@ -84,7 +112,7 @@ python _src/check_figures.py
 git; `python _src/fetch_macro.py` or a direct download from `datasets/exchange-rates` restores it
 before `clean_macro.py` can run.
 
-`build.py` (Python 3, standard library only) writes the pages (27 at present), sitemap, `robots.txt`, `llms.txt` and favicon into `site/`, draws every chart as inline SVG from the data, and fails on a broken link, a missing `#anchor`, a duplicate id or invalid JSON-LD. `_src/check_figures.py` recomputes every figure the pages print and compares it with the built HTML (87 checks). `_src/og_card.py` (needs Pillow) draws the social card.
+`build.py` (Python 3, standard library only) writes the pages (34 at present), sitemap, `robots.txt`, `llms.txt`, atlas filter script and favicon into `site/`, draws every chart as inline SVG from the data, and fails on a broken link, a missing `#anchor`, a duplicate id or invalid JSON-LD. `_src/check_figures.py` recomputes every figure the pages print and compares it with the built HTML (118 checks, all from raw CSVs). `_src/og_card.py` (needs Pillow) draws the social card.
 
 ### Next.js edition
 
@@ -99,8 +127,10 @@ npm run build
 # copy out/ to ../site/next/, then copy favicon.svg into each page folder
 ```
 
-Its four pages — Home, Market returns, Gold, Sources & method — use the same numbers as the static
-pages. The favicon is linked relatively on every page. The static home links to it at `next/`.
+Its eleven pages — Home, Atlas, five atlas datasets (`/atlas/<slug>/`), Market returns, Gold and
+Sources & method — use the same numbers as the static pages. `web/data/` holds copies of the
+cleaned JSON produced by `clean_market.py` and `clean_atlas.py`. The favicon is linked relatively
+on every page. The static home links to it at `next/`.
 
 ## Deploying
 

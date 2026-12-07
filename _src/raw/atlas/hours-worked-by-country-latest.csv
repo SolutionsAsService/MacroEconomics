@@ -1,0 +1,46 @@
+country_code,country,oecd_member,year,hours_per_worker,hours_per_employee
+PER,Peru,false,2024,2263,
+COL,Colombia,true,2024,2219.261,2186.19436948278
+MEX,Mexico,true,2025,2205.4,2299.236
+CRI,Costa Rica,true,2025,2182.9,2269
+HRV,Croatia,false,2025,1945.732,1942.025
+CHL,Chile,true,2025,1912,1993
+GRC,Greece,true,2025,1874.319,1678.774
+RUS,Russia,false,2020,1874,1893
+ISR,Israel,true,2025,1870,
+CYP,Cyprus,false,2025,1851.424,1803.124
+MLT,Malta,false,2025,1844.459,1794.346
+ROU,Romania,false,2025,1835.796,1885.363
+KOR,Korea,true,2025,1833,1846
+CZE,Czechia,true,2025,1823.628,1775.963
+USA,United States,true,2025,1800.232,1813.934
+POL,Poland,true,2025,1775.994,1681.797
+PRT,Portugal,true,2025,1764.278,1741.532
+TUR,Türkiye,true,2021,1732.088,1732.088
+NZL,New Zealand,true,2025,1723,1732
+ITA,Italy,true,2025,1715.7,1630.537
+CAN,Canada,true,2025,1687,1704
+LTU,Lithuania,true,2025,1673.062,1652.015
+HUN,Hungary,true,2025,1670.694,1651.073
+BGR,Bulgaria,false,2025,1641.222,1641.222
+IRL,Ireland,true,2025,1638.974,1593.976
+AUS,Australia,true,2025,1633,1661.777
+ESP,Spain,true,2025,1632.7,1575.15
+SVK,Slovak Republic,true,2025,1618.886,1542.605
+EST,Estonia,true,2025,1609.7,1599.024
+SVN,Slovenia,true,2025,1599.433,1571.162
+JPN,Japan,true,2025,1597.507,1613.898
+LVA,Latvia,true,2025,1588.149,1582.246
+BEL,Belgium,true,2025,1586,1443
+GBR,United Kingdom,true,2025,1532.915,1519.246
+CHE,Switzerland,true,2025,1512.249,1335.826
+FRA,France,true,2025,1498.293,1392.639
+FIN,Finland,true,2025,1491.905,1453.602
+LUX,Luxembourg,true,2025,1459,1470.469
+AUT,Austria,true,2025,1442.206,1374.171
+NLD,Netherlands,true,2025,1436.037,1351.808
+SWE,Sweden,true,2025,1421.206,1389.046
+ISL,Iceland,true,2025,1420.837,1424.736
+NOR,Norway,true,2025,1385.662,1361
+DNK,Denmark,true,2025,1369.337,1357.516
+DEU,Germany,true,2025,1332.2,1297.9

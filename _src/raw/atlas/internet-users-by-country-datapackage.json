@@ -1,0 +1,579 @@
+{
+  "name": "internet-users-by-country",
+  "title": "Internet Users by Country",
+  "description": "How many people use the internet, hold a mobile subscription or have fixed broadband in almost every country, every year since 2000. About three in four people worldwide are online, but only one in three in low-income countries.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "internet users by country",
+    "internet penetration by country",
+    "mobile subscriptions per 100 people",
+    "fixed broadband subscriptions per 100",
+    "mobile broadband subscriptions",
+    "percentage of population using the internet",
+    "digital divide",
+    "ICT indicators",
+    "ITU World Telecommunication/ICT Indicators",
+    "internet access by country"
+  ],
+  "licenses": [
+    {
+      "name": "ITU-Website-Terms-of-Use",
+      "title": "ITU Website Terms of Use: \"download, copy and use content for personal, educational, or non-commercial purposes provided that you acknowledge the source\"",
+      "path": "https://www.itu.int/en/about/Pages/terms-of-use.aspx"
+    },
+    {
+      "name": "CC-BY-4.0",
+      "title": "World Bank Data Catalog licensing: CC BY 4.0 is the default for World Bank datasets; the ITU series carry no separate stated licence, so ITU's terms govern all tables",
+      "path": "https://datacatalog.worldbank.org/public-licenses"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ITU Key ICT indicator aggregates, world and regions, November 2026 (xlsx, ITU DataHub, for Facts and Figures 2026)",
+      "path": "https://www.itu.int/en/ITU-D/Statistics/Pages/facts/default.aspx"
+    },
+    {
+      "title": "ITU SDG indicator 17.8.1 workbook: individuals using the Internet by country (cross-check)",
+      "path": "https://www.itu.int/en/ITU-D/Statistics/Pages/SDGs-ITU-ICT-indicators.aspx"
+    },
+    {
+      "title": "World Bank WDI API: IT.NET.USER.ZS Individuals using the Internet (% of population), from ITU",
+      "path": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.USER.ZS"
+    },
+    {
+      "title": "World Bank WDI API: IT.CEL.SETS.P2 Mobile cellular subscriptions (per 100 people), from ITU",
+      "path": "https://api.worldbank.org/v2/country/all/indicator/IT.CEL.SETS.P2"
+    },
+    {
+      "title": "World Bank WDI API: IT.NET.BBND.P2 Fixed broadband subscriptions (per 100 people), from ITU",
+      "path": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.BBND.P2"
+    },
+    {
+      "title": "ITU DataHub (the original database, not scriptable)",
+      "path": "https://datahub.itu.int/"
+    },
+    {
+      "title": "ITU Website Terms of Use",
+      "path": "https://www.itu.int/en/about/Pages/terms-of-use.aspx"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "resources": [
+    {
+      "path": "data/adoption-by-country.csv",
+      "name": "adoption-by-country",
+      "title": "Internet users, mobile subscriptions and fixed broadband by country and year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-3 country code (World Bank's list of countries and territories)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory name as the World Bank lists it, e.g. \"Hong Kong SAR, China\"."
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "World Bank region of the country."
+          },
+          {
+            "name": "income_group",
+            "type": "string",
+            "description": "World Bank income group of the country (current classification)."
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year, 2000 to 2025 (2025 only for a few countries).",
+            "constraints": {
+              "minimum": 2000,
+              "maximum": 2025
+            }
+          },
+          {
+            "name": "internet_users_pct",
+            "type": "number",
+            "description": "Individuals using the internet, percent of the population (World Bank IT.NET.USER.ZS, from ITU). Blank where ITU has no value."
+          },
+          {
+            "name": "mobile_subscriptions_per_100",
+            "type": "number",
+            "description": "Mobile-cellular subscriptions per 100 people (IT.CEL.SETS.P2). Can exceed 100: one person may hold several subscriptions. Blank where ITU has no value."
+          },
+          {
+            "name": "fixed_broadband_per_100",
+            "type": "number",
+            "description": "Fixed broadband subscriptions per 100 people (IT.NET.BBND.P2). Blank where ITU has no value."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/latest.csv",
+      "name": "latest",
+      "title": "Latest value of each indicator for each country",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-3 country code (World Bank's list of countries and territories)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory name as the World Bank lists it, e.g. \"Hong Kong SAR, China\"."
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "World Bank region of the country."
+          },
+          {
+            "name": "income_group",
+            "type": "string",
+            "description": "World Bank income group of the country (current classification)."
+          },
+          {
+            "name": "internet_users_year",
+            "type": "integer",
+            "description": "Year of the latest internet users value."
+          },
+          {
+            "name": "internet_users_pct",
+            "type": "number",
+            "description": "Individuals using the internet, percent."
+          },
+          {
+            "name": "mobile_subscriptions_year",
+            "type": "integer",
+            "description": "Year of the latest mobile subscriptions value."
+          },
+          {
+            "name": "mobile_subscriptions_per_100",
+            "type": "number",
+            "description": "Mobile-cellular subscriptions per 100 people."
+          },
+          {
+            "name": "fixed_broadband_year",
+            "type": "integer",
+            "description": "Year of the latest fixed broadband value."
+          },
+          {
+            "name": "fixed_broadband_per_100",
+            "type": "number",
+            "description": "Fixed broadband subscriptions per 100 people."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/world-and-regions.csv",
+      "name": "world-and-regions",
+      "title": "World, region and income-group totals from ITU",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "area",
+            "type": "string",
+            "description": "World, an ITU region (Africa, Americas, Arab States, Asia-Pacific, CIS, Europe), a World Bank income group (Low-income, Lower-middle-income, Upper-middle-income, High-income) or a special group (LDCs, LLDCs, SIDS), as ITU names it."
+          },
+          {
+            "name": "area_type",
+            "type": "string",
+            "description": "world, itu_region, income_group or special_group. Areas overlap, so do not add them up across types.",
+            "constraints": {
+              "enum": [
+                "world",
+                "itu_region",
+                "income_group",
+                "special_group"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year, 2005 to 2026. ITU labels all values estimates; the latest years are the most likely to be revised.",
+            "constraints": {
+              "minimum": 2005,
+              "maximum": 2026
+            }
+          },
+          {
+            "name": "internet_users_pct",
+            "type": "number",
+            "description": "Individuals using the internet, percent of the population."
+          },
+          {
+            "name": "mobile_subscriptions_per_100",
+            "type": "number",
+            "description": "Mobile-cellular telephone subscriptions per 100 inhabitants. Blank for income groups before 2010 where ITU gives none."
+          },
+          {
+            "name": "fixed_broadband_per_100",
+            "type": "number",
+            "description": "Fixed-broadband subscriptions per 100 inhabitants."
+          },
+          {
+            "name": "mobile_broadband_per_100",
+            "type": "number",
+            "description": "Active mobile-broadband subscriptions per 100 inhabitants (from 2007)."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "world-internet-use",
+      "title": "People using the internet worldwide since 2005",
+      "description": "Share of the world's people who use the internet, ITU estimates. It rose from 16% in 2005 to 54% in 2019, 60% in 2020 and 76% in 2026. About 2 billion people are still offline (derived from ITU's user count and share).",
+      "resourceName": "world-and-regions",
+      "specType": "plot",
+      "spec": {
+        "height": 400,
+        "marginLeft": 48,
+        "x": {
+          "tickFormat": "d"
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            0,
+            100
+          ],
+          "label": "People using the internet (%)"
+        },
+        "marks": [
+          {
+            "type": "ruleX",
+            "staticData": [
+              {
+                "year": 2020
+              }
+            ],
+            "x": "year",
+            "stroke": "#8b929d",
+            "strokeDasharray": "4,4",
+            "tip": false
+          },
+          {
+            "type": "areaY",
+            "x": "year",
+            "y": "internet_users_pct",
+            "fill": "#111827",
+            "fillOpacity": 0.06,
+            "filter": [
+              {
+                "field": "area",
+                "eq": "World"
+              }
+            ],
+            "tip": false
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "internet_users_pct",
+            "stroke": "#111827",
+            "filter": [
+              {
+                "field": "area",
+                "eq": "World"
+              }
+            ],
+            "sort": "year"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2020,
+                "v": 60.3,
+                "label": "2020: 60%"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": -10,
+            "dx": -6,
+            "textAnchor": "end"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2005,
+                "v": 15.7,
+                "label": "2005: 16%"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": -10,
+            "dx": 6,
+            "textAnchor": "start"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2026,
+                "v": 76.3,
+                "label": "2026: 76%"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": -10,
+            "dx": 0,
+            "textAnchor": "end"
+          }
+        ]
+      }
+    },
+    {
+      "name": "income-gap",
+      "title": "Internet use in rich and poor countries since 2005",
+      "description": "Share of people using the internet in high-income and low-income countries (World Bank groups, ITU estimates). In 2005 it was 53% against 1%. By 2026 it is 93% against 32%: low-income countries are still behind where high-income ones were 21 years ago.",
+      "resourceName": "world-and-regions",
+      "specType": "plot",
+      "spec": {
+        "height": 400,
+        "marginLeft": 48,
+        "x": {
+          "tickFormat": "d"
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            0,
+            100
+          ],
+          "label": "People using the internet (%)"
+        },
+        "marks": [
+          {
+            "type": "ruleY",
+            "staticData": [
+              {
+                "v": 52.9
+              }
+            ],
+            "y": "v",
+            "stroke": "#8b929d",
+            "strokeDasharray": "4,4",
+            "tip": false
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "internet_users_pct",
+            "stroke": "#8b929d",
+            "filter": [
+              {
+                "field": "area",
+                "eq": "Low-income"
+              }
+            ],
+            "sort": "year"
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "internet_users_pct",
+            "stroke": "#111827",
+            "filter": [
+              {
+                "field": "area",
+                "eq": "High-income"
+              }
+            ],
+            "sort": "year"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2005,
+                "v": 52.9,
+                "label": "High-income countries, 2005: 53%"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": -8,
+            "dx": 6,
+            "textAnchor": "start"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2026,
+                "v": 93.2,
+                "label": "High-income: 93%"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": -8,
+            "dx": 0,
+            "textAnchor": "end"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2026,
+                "v": 32.3,
+                "label": "Low-income: 32%"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": -8,
+            "dx": 0,
+            "textAnchor": "end"
+          }
+        ]
+      }
+    },
+    {
+      "name": "subscriptions",
+      "title": "Mobile and fixed broadband subscriptions worldwide",
+      "description": "Subscriptions per 100 people in the world. Mobile broadband went from 4 in 2007 to about 105 in 2026, more than one per person, while fixed broadband reached only 21. Mobile-cellular subscriptions of any kind stand at 114 per 100.",
+      "resourceName": "world-and-regions",
+      "specType": "plot",
+      "spec": {
+        "height": 400,
+        "marginLeft": 48,
+        "x": {
+          "tickFormat": "d"
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            0,
+            120
+          ],
+          "label": "Subscriptions per 100 people"
+        },
+        "marks": [
+          {
+            "type": "ruleY",
+            "staticData": [
+              {
+                "v": 100
+              }
+            ],
+            "y": "v",
+            "stroke": "#8b929d",
+            "strokeDasharray": "4,4",
+            "tip": false
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "fixed_broadband_per_100",
+            "stroke": "#8b929d",
+            "filter": [
+              {
+                "field": "area",
+                "eq": "World"
+              }
+            ],
+            "sort": "year"
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "mobile_broadband_per_100",
+            "stroke": "#111827",
+            "filter": [
+              {
+                "field": "area",
+                "eq": "World"
+              },
+              {
+                "field": "mobile_broadband_per_100",
+                "notNull": true
+              }
+            ],
+            "sort": "year"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2005,
+                "v": 100,
+                "label": "One per person"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": -8,
+            "dx": 6,
+            "textAnchor": "start"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2026,
+                "v": 104.9,
+                "label": "Mobile broadband: 105"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": -14,
+            "dx": 0,
+            "textAnchor": "end"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2026,
+                "v": 21,
+                "label": "Fixed broadband: 21"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": -8,
+            "dx": 0,
+            "textAnchor": "end"
+          }
+        ]
+      }
+    }
+  ]
+}

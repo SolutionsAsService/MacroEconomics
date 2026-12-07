@@ -9,8 +9,14 @@ export const metadata: Metadata = {
 
 const NAV = [
   { href: '/', label: 'Home' },
+  { href: '/atlas/', label: 'Atlas' },
   { href: '/market-returns/', label: 'Market returns' },
   { href: '/gold/', label: 'Gold' },
+  { href: '/atlas/gambling/', label: 'Gambling' },
+  { href: '/atlas/hours/', label: 'Hours' },
+  { href: '/atlas/emissions/', label: 'Emissions' },
+  { href: '/atlas/internet/', label: 'Internet' },
+  { href: '/atlas/hdi/', label: 'HDI' },
   { href: '/about/', label: 'Sources & method' },
 ];
 
