@@ -155,5 +155,24 @@ for obj in (gambling, hours, ghg, internet, hdi_data):
         "licence": obj["licence"], "licence_title": obj["licence_title"],
         "sources": obj["source"], "raw_files": obj["raw_files"], "not": obj["not"],
     })
+# The comparison collection feeds the viewer and three topic pages. Its three
+# sub-datasets keep their own licences, so they are listed separately.
+index += [
+    {"name": "US employment (AAT1)", "page": "employment", "dataset": "compare.json",
+     "repo": "datasets/employment-us", "source_url": "https://github.com/datasets/employment-us",
+     "licence": "odc-pddl", "licence_title": "", "sources": ["US Bureau of Labor Statistics AAT1"],
+     "raw_files": ["employment-us-aat1.csv"], "not": "Annual national estimates in thousands of people; not monthly or state-level."},
+    {"name": "Extreme poverty", "page": "poverty", "dataset": "compare.json",
+     "repo": "datasets/extreme-poverty", "source_url": "https://github.com/datasets/extreme-poverty",
+     "licence": "CC-BY-4.0", "licence_title": "", "sources": ["World Bank Poverty and Inequality Platform"],
+     "raw_files": ["extreme-poverty-aggregates.csv", "extreme-poverty-country-surveys.csv"],
+     "not": "Headcount ratios at different poverty lines are not comparable; surveys are not annual."},
+    {"name": "Energy and commodities (three sub-datasets)", "page": "energy", "dataset": "compare.json",
+     "repo": "datasets/energy-and-commodities", "source_url": "https://github.com/datasets/energy-and-commodities",
+     "licence": "other (BP), ODC-PDDL, odc-pddl", "licence_title": "",
+     "sources": ["BP Statistical Review of World Energy 2020", "Stooq metal prices", "US EIA historical energy tables"],
+     "raw_files": ["energy-bp-*.csv", "energy-metals-*.csv", "energy-us-*.csv"],
+     "not": "Three different units and licences; they are not merged into one measure."},
+]
 write("atlas_index", {"datasets": index, "count": len(index)})
 print(f"atlas_index.json: {len(index)} datasets")

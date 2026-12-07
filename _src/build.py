@@ -33,13 +33,14 @@ NAV_MACRO = [("explorer", "Explorer"), ("economies", "Economies"), ("people", "P
              ("money", "Money"), ("jobs", "Jobs"), ("climate", "Climate")]
 NAV_WORLD = [("growth", "Growth"), ("trade", "Trade"), ("government", "Government"), ("living", "Living standards"), ("work", "Work"),
              ("rates", "Rates"), ("warming", "Warming")]
-NAV_TOPICS = [("atlas", "Atlas"), ("datasets", "Data files"),
+NAV_TOPICS = [("atlas", "Atlas"), ("datasets", "Data files"), ("compare", "Compare"), ("indicators", "Indicators"),
               ("oil", "Oil"), ("inflation", "Inflation"), ("ports", "Ports"), ("cfa-franc", "CFA franc"),
               ("funding", "Funding public goods"), ("crypto-strategies", "Crypto strategies"),
               ("market-returns", "Market returns"), ("gold", "Gold"), ("world", "More data"), ("data", "About the data")]
 NAV_ATLAS = [("gambling", "Gambling revenue"), ("hours", "Hours worked"), ("emissions", "Emissions"),
              ("internet", "Internet users"), ("hdi", "Human development")]
-NAV = NAV_MACRO + NAV_WORLD + NAV_TOPICS + NAV_ATLAS
+NAV_COMPARE = [("employment", "US employment"), ("poverty", "Extreme poverty"), ("energy", "Energy & commodities")]
+NAV = NAV_MACRO + NAV_WORLD + NAV_TOPICS + NAV_ATLAS + NAV_COMPARE
 
 
 WIDER = lambda: ""  # set in main(): the landing's block of wider-economy pages (needs macro_pages)
@@ -73,6 +74,9 @@ def layout(name, title, description, body, crumb=None, extra_ld=None, scripts=""
       </ul>
       <ul class="site-nav site-nav-2" aria-label="Atlas datasets">
 {items(NAV_ATLAS)}
+      </ul>
+      <ul class="site-nav site-nav-2" aria-label="Comparison datasets">
+{items(NAV_COMPARE)}
       </ul>
     </div>"""
     graph = [{"@type": "WebSite", "@id": DOMAIN + "#site", "url": DOMAIN, "name": NAME, "description": TAGLINE, "inLanguage": "en"},
@@ -417,6 +421,7 @@ def page_index():
   {reserves_legend()}
   <p class="source">Proved oil reserves, billions of barrels. Bars: US Energy Information Administration; ticks: OPEC and BP. Ten largest by the EIA count, of {len(OIL["reserves"]["rows"])} countries in the data. The year of each count is not stated in the inherited file. <a href="oil.html">More on oil</a></p>
   <p><a href="atlas.html">Browse the atlas: all pages and datasets →</a></p>
+  <p><a href="compare.html">Compare any countries and indicators →</a></p>
   <p><a href="data.html">About the data: every source, gap and repair →</a></p>
   <p><a href="next/">Next.js edition: US market returns and gold prices →</a></p>
 </section>"""
@@ -740,7 +745,9 @@ def main():
     mkp = market_pages.make(sys.modules[__name__])
     import atlas_pages
     ap = atlas_pages.make(sys.modules[__name__])
-    wider_pages = {n: f() for n, f in {**mp, **wp, **mkp, **ap}.items()}
+    import compare_pages
+    cp = compare_pages.make(sys.modules[__name__])
+    wider_pages = {n: f() for n, f in {**mp, **wp, **mkp, **ap, **cp}.items()}
     ATLAS_JS = atlas_pages.ATLAS_JS
     pages = {"index": page_index(), "oil": page_oil(), "inflation": page_inflation(), "ports": page_ports(),
              "cfa-franc": page_cfa(), "funding": page_funding(), "crypto-strategies": page_crypto(), "data": page_data(), "404": page_404(), **wider_pages}
@@ -755,6 +762,8 @@ def main():
         shutil.copy(SRC / "data" / f"{f}.json", OUT / "data" / f"{f}.json")
     (OUT / "js").mkdir(exist_ok=True)
     (OUT / "js" / "atlas.js").write_text(ATLAS_JS, encoding="utf-8")
+    (OUT / "js" / "compare.js").write_text((SRC / "compare.js").read_text(encoding="utf-8"), encoding="utf-8")
+    shutil.copy(SRC / "data" / "compare.json", OUT / "data" / "compare.json")
     (OUT / "favicon.svg").write_text(FAVICON, encoding="utf-8")
     listed = [n for n in list(pages) if n != "404"]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

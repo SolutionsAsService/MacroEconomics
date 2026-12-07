@@ -16,6 +16,11 @@ DESC = {
     "index": "Home: the six headline figures and the wider economy",
     "atlas": "Every page and every source, grouped and searchable",
     "datasets": "The JSON data behind each page, with row counts",
+    "compare": "Any countries, any two indicators, scatter or time series",
+    "indicators": "All 42 indicators in the viewer, with sources and licences",
+    "employment": "US employment and unemployment since 1941",
+    "poverty": "World and country extreme poverty since 1981",
+    "energy": "BP world energy, metal prices and US energy history",
     "explorer": "Any two countries side by side: GDP, people, prices, carbon",
     "economies": "The largest economies and their shares of world GDP",
     "people": "Population, regional shares and the fastest-changing countries",
@@ -49,12 +54,13 @@ DESC = {
 }
 
 SECTIONS = [
-    ("Start here", ["index", "atlas", "datasets", "data", "world"]),
+    ("Start here", ["index", "atlas", "datasets", "compare", "indicators", "data", "world"]),
     ("The wider economy", ["explorer", "economies", "people", "prices", "markets", "money", "jobs", "climate"]),
     ("World Bank indicators", ["growth", "trade", "government", "living", "work", "rates", "warming"]),
     ("Six original topics", ["oil", "inflation", "ports", "cfa-franc", "funding", "crypto-strategies"]),
     ("Market series", ["market-returns", "gold"]),
     ("Atlas datasets", ["gambling", "hours", "emissions", "internet", "hdi"]),
+    ("Comparison datasets", ["employment", "poverty", "energy"]),
 ]
 
 ATLAS_JS = """// Filter the atlas list as you type; the page stays usable without JavaScript.

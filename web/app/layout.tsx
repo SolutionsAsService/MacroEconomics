@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 const NAV = [
   { href: '/', label: 'Home' },
   { href: '/atlas/', label: 'Atlas' },
+  { href: '/compare/', label: 'Compare' },
   { href: '/market-returns/', label: 'Market returns' },
   { href: '/gold/', label: 'Gold' },
   { href: '/atlas/gambling/', label: 'Gambling' },

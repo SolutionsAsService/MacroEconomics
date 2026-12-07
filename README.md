@@ -48,7 +48,7 @@ The inherited files are kept unchanged in `_src/raw/`. Three of them could not b
 
 The inflation file holds only the World Bank's rows from Aruba to Bangladesh, and the ports file 287 of the 370 ranked ports. Completing them needs a fresh download from the World Bank.
 
-The repository before the 2026-12-07 atlas expansion is on the branch `legacy-2026-12-07-2` (earlier states: `legacy-2026-12-07`, `legacy-2026-10-30`).
+The repository before the 2026-12-07 comparison expansion is on `legacy-2026-12-07-3` (earlier states: `legacy-2026-12-07-2`, `legacy-2026-12-07`, `legacy-2026-10-30`).
 
 The wider-economy pages use open datasets from the World Bank, US EIA, BLS, NOAA, the Federal Reserve, Robert Shiller, the Global Carbon Project and Our World in Data (via the Open Knowledge Foundation's `datasets` repositories). `_src/fetch_macro.py` downloads them unchanged into `_src/raw/macro/` (the 7.6 MB daily exchange-rate file is not committed; rerun the fetch to get it), and `_src/clean_macro.py` writes `_src/data/macro_countries.json` and `macro_markets.json`. It never fills a gap; every repair is on the About the data page. Each source keeps its own licence (CC-BY-4.0 or PDDL).
 
@@ -94,6 +94,31 @@ linking each dataset to its cleaned JSON, licence, raw files and page. `datasets
 committed JSON data files. Every page's navigation now has an Atlas link and a third group for
 the five new datasets, so the site can be reached from anywhere.
 
+### The comparison viewer and three more datasets
+
+`compare.html` is the comprehensive viewer. It reads **one** long-format file,
+`data/compare.json`, built by `_src/clean_compare.py` from the cleaned data and
+raw CSVs: **42 indicators for 217 entities**, each with its own source and
+licence. Add any countries (up to eight), choose two indicators to plot against
+each other, or one to follow over time; the catalogue at `indicators.html` lists
+every indicator with its unit, coverage, source dataset and licence. A year with
+no figure is a gap, never an estimate. The viewer draws its SVG in the browser
+and has a no-JavaScript fallback to the JSON and the catalogue.
+
+Three more dataset repositories were fetched unchanged into `_src/raw/compare/`
+by `_src/fetch_compare.py`, and `_src/compare_pages.py` builds their pages:
+
+| Dataset | Licence | What is here |
+|---|---|---|
+| employment-us | odc-pddl | BLS AAT1: 86 annual rows, 1941–2025 |
+| extreme-poverty | CC-BY-4.0 | World Bank PIP: 1,380 aggregate rows, 7,764 country-survey rows from 172 countries |
+| energy-and-commodities | three sub-datasets: other (BP), ODC-PDDL, odc-pddl | BP world energy, Stooq precious metals, US EIA historical primary energy |
+
+The energy repository is an umbrella: each of its three sub-datasets keeps its
+own datapackage and licence, so they are listed separately rather than merged.
+The Atlas index now holds eight dataset entries, and its page count tracks the
+number of built pages (checked by `check_figures.py`).
+
 ## Building
 
 ```bash
@@ -104,6 +129,7 @@ python _src/clean_macro.py
 python _src/clean_world.py
 python _src/clean_market.py
 python _src/clean_atlas.py
+python _src/clean_compare.py
 python _src/build.py
 python _src/check_figures.py
 ```
@@ -112,7 +138,7 @@ python _src/check_figures.py
 git; `python _src/fetch_macro.py` or a direct download from `datasets/exchange-rates` restores it
 before `clean_macro.py` can run.
 
-`build.py` (Python 3, standard library only) writes the pages (34 at present), sitemap, `robots.txt`, `llms.txt`, atlas filter script and favicon into `site/`, draws every chart as inline SVG from the data, and fails on a broken link, a missing `#anchor`, a duplicate id or invalid JSON-LD. `_src/check_figures.py` recomputes every figure the pages print and compares it with the built HTML (118 checks, all from raw CSVs). `_src/og_card.py` (needs Pillow) draws the social card.
+`build.py` (Python 3, standard library only) writes the pages (39 at present), sitemap, `robots.txt`, `llms.txt`, atlas filter script, comparison viewer and favicon into `site/`, draws every chart as inline SVG from the data, and fails on a broken link, a missing `#anchor`, a duplicate id or invalid JSON-LD. `_src/check_figures.py` recomputes every figure the pages print and compares it with the built HTML (130 checks, all from raw CSVs). `_src/og_card.py` (needs Pillow) draws the social card.
 
 ### Next.js edition
 
@@ -127,10 +153,11 @@ npm run build
 # copy out/ to ../site/next/, then copy favicon.svg into each page folder
 ```
 
-Its eleven pages — Home, Atlas, five atlas datasets (`/atlas/<slug>/`), Market returns, Gold and
-Sources & method — use the same numbers as the static pages. `web/data/` holds copies of the
-cleaned JSON produced by `clean_market.py` and `clean_atlas.py`. The favicon is linked relatively
-on every page. The static home links to it at `next/`.
+Its twelve pages — Home, Atlas, Compare, five atlas datasets (`/atlas/<slug>/`),
+Market returns, Gold and Sources & method — use the same numbers as the static
+pages. `web/data/` holds copies of the cleaned JSON; `web/public/compare.json`
+feeds the interactive comparison view. The favicon is linked relatively on every
+page. The static home links to it at `next/`.
 
 ## Deploying
 

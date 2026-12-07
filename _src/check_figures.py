@@ -336,6 +336,41 @@ chk("atlas: datasets linked", len(re.findall(r'data/[\w]+\.json', atlas)) >= 0, 
 chk("atlas: page count", re.search(r"(\d+) of (\d+) pages", atlas).groups(),
     (str(len(list((SRC.parent / "site").glob("*.html"))) - 1), str(len(list((SRC.parent / "site").glob("*.html"))) - 1)))
 
+# ---- the comparison collection: recomputed from the raw CSVs
+CR = SRC / "raw" / "compare"
+def cr(name):
+    with (CR / name).open(encoding="utf-8", newline="") as f:
+        return [r for r in csv.DictReader(f) if any(v.strip() for v in r.values())]
+
+emp = cr("employment-us-aat1.csv")
+ev = [(float(r["unemployed_percent"]), int(r["year"])) for r in emp if r["unemployed_percent"]]
+emp_p = pages("employment")
+chk("employment: years", re.search(r"covers (\d+) years, (\d{4}) to (\d{4})", emp_p).groups(), (str(len(emp)), emp[0]["year"], emp[-1]["year"]))
+chk("employment: peak", re.search(r"peaked at ([\d.]+)% in (\d{4})", emp_p).groups(), (f"{max(ev)[0]:.1f}", str(max(ev)[1])))
+chk("employment: low", re.search(r"fell to ([\d.]+)% in (\d{4})", emp_p).groups(), (f"{min(ev)[0]:.1f}", str(min(ev)[1])))
+chk("employment: latest", re.search(r"latest figure is ([\d.]+)% in (\d{4})", emp_p).groups(), (f"{float(emp[-1]['unemployed_percent']):.1f}", emp[-1]["year"]))
+
+pov_a = cr("extreme-poverty-aggregates.csv")
+pov_s = cr("extreme-poverty-country-surveys.csv")
+pw = [r for r in pov_a if r["region_code"] == "WLD" and r["poverty_line"] == "3" and r["headcount_ratio"]]
+pov_p = pages("poverty")
+chk("poverty: first", re.search(r"fell from ([\d.]+)% in (\d{4})", pov_p).groups(), (f"{float(pw[0]['headcount_ratio']) * 100:.1f}", pw[0]["year"]))
+chk("poverty: last", re.search(r"to ([\d.]+)% in (\d{4})", pov_p).groups(), (f"{float(pw[-1]['headcount_ratio']) * 100:.1f}", pw[-1]["year"]))
+chk("poverty: survey rows", re.search(r"holds ([\d,]+) rows from (\d+) countries", pov_p).groups(), (f"{len(pov_s):,}", str(len(set(r["country_code"] for r in pov_s)))))
+
+oil_c = cr("energy-bp-oil-consumption.csv")
+silver = cr("energy-metals-silver.csv")
+us_e = cr("energy-us-primary-energy-by-source.csv")
+last_s = next(r for r in reversed(silver) if r["price"])
+en_p = pages("energy")
+chk("energy: oil rows", re.search(r"hold ([\d,]+) oil-consumption rows", en_p).group(1), f"{len(oil_c):,}")
+chk("energy: silver first", re.search(r"rose from \$([\d.]+) an ounce in ([\d-]+)", en_p).groups(), (f"{float(silver[0]['price']):.2f}", silver[0]["date"][:7]))
+chk("energy: silver last", re.search(r"to \$([\d.]+) in ([\d-]+)", en_p).groups(), (f"{float(last_s['price']):.3f}", last_s["date"][:7]))
+chk("energy: by source years", re.search(r"covers (\d+) years, (\d{4}) to (\d{4})", en_p).groups(), (str(len(us_e)), us_e[0]["year"], us_e[-1]["year"]))
+
+cmp_p = pages("compare")
+chk("compare: indicators", re.search(r"holds (\d+) indicators", cmp_p).group(1), str(len(json.loads((SRC / "data" / "compare.json").read_text(encoding="utf-8"))["indicators"])))
+
 for r in rows:
     print(" | ".join(r))
 bad = sum(r[3] != "match" for r in rows)
