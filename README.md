@@ -1,6 +1,6 @@
 # MacroEconomics
 
-Oil, prices, ports and money: small economics datasets, repaired and charted, with their sources and gaps shown.
+Open economic datasets, charted with their sources, licences and methods.
 
 Live at https://macroeconomics.shadw.app/ once deployed.
 
@@ -15,6 +15,8 @@ Live at https://macroeconomics.shadw.app/ once deployed.
 | CFA franc | `cfa_franc.json` | the euro peg, the two zones and 14 countries, history, criticisms and the case made for it, with a French summary |
 | Funding public goods | `funding.json` | a quadratic funding calculator, the rule (corrected), and nine other funding mechanisms |
 | Crypto strategies | `funding.json` | eight strategies, each beside how it loses; not advice |
+| Market returns | `market_returns.json` | 99 annual US market returns from 1927 to 2025, the mean, the best and worst years, and the compounded dollar |
+| Gold | `gold_prices.json` | 192 annual gold prices from 1833 to 2025 in nominal US dollars per troy ounce |
 | About the data | `repairs.json`, `macro_repairs.json` | every source, gap and repair |
 | Explorer | `macro_countries.json` | any of 216 countries, or two side by side: GDP, GDP per person, population, inflation, CO2 per person |
 | Economies | `macro_countries.json` | the 15 largest economies, shares of world GDP since 1960, rank movers, GDP per person |
@@ -39,11 +41,31 @@ The inherited files are kept unchanged in `_src/raw/`. Three of them could not b
 
 The inflation file holds only the World Bank's rows from Aruba to Bangladesh, and the ports file 287 of the 370 ranked ports. Completing them needs a fresh download from the World Bank.
 
-The repository as it stood before this redesign is on the branch `legacy-2026-10-30`.
+The repository before the 2026-12-07 expansion is on the branch `legacy-2026-12-07` (the earlier redesign is on `legacy-2026-10-30`).
 
 The wider-economy pages use open datasets from the World Bank, US EIA, BLS, NOAA, the Federal Reserve, Robert Shiller, the Global Carbon Project and Our World in Data (via the Open Knowledge Foundation's `datasets` repositories). `_src/fetch_macro.py` downloads them unchanged into `_src/raw/macro/` (the 7.6 MB daily exchange-rate file is not committed; rerun the fetch to get it), and `_src/clean_macro.py` writes `_src/data/macro_countries.json` and `macro_markets.json`. It never fills a gap; every repair is on the About the data page. Each source keeps its own licence (CC-BY-4.0 or PDDL).
 
 The second wave uses 25 World Bank World Development Indicators through the public API (CC-BY-4.0; each indicator's own metadata, including the organisation that compiles it, is kept in `_src/raw/world/indicators.json`), plus four Open Knowledge Foundation datasets: US 10-year Treasury yields and Case-Shiller house prices (FRED), NASA GISTEMP temperature and the EPA's sea level (PDDL). `_src/fetch_world.py` downloads them (only empty observations and unused columns are dropped); `_src/clean_world.py` writes `_src/data/macro_world.json` and lists every decision in `macro_world_repairs.json`. No value is edited. Years in which fewer than 90% of the usual reporting countries have a figure are left out of world and group lines, because those aggregates are computed from the early reporters and can jump (world trade reads 56.7% of GDP in 2024 and 68.5% in 2025 with 138 countries instead of about 180).
+
+### Market returns and gold (2026-12-07)
+
+Two more Open Knowledge Foundation dataset repositories were added unchanged:
+[us-market-returns](https://github.com/datasets/us-market-returns) and
+[gold-prices](https://github.com/datasets/gold-prices). `_src/fetch_market.py` downloads the five
+CSVs and both `datapackage.json` files into `_src/raw/macro/`; `_src/clean_market.py` computes
+`_src/data/market_returns.json` and `_src/data/gold_prices.json` from them. No value is filled or
+edited. `_src/market_pages.py` builds the two pages using the same layout and chart frame as the
+rest of the site.
+
+The licences differ and are stated on each page and on the About page of the Next edition:
+
+- US market returns: **no licence stated** in `datapackage.json`; copyright Eugene F. Fama and
+  Kenneth R. French, published openly by the Kenneth R. French Data Library, which asks to be cited.
+- Gold prices: **Open Data Commons Public Domain Dedication and License (ODC-PDDL-1.0)**, from the
+  World Bank Commodity Markets Pink Sheet and the Timothy Green historical price table.
+
+Both series are in nominal US units: neither is inflation-adjusted. `_src/check_figures.py`
+recomputes every headline figure from the raw CSVs, not from the cleaned JSON.
 
 ## Building
 
@@ -53,11 +75,32 @@ python _src/clean.py
 python _src/fetch_world.py   # only to refresh the second wave; needs network
 python _src/clean_macro.py
 python _src/clean_world.py
+python _src/clean_market.py
 python _src/build.py
 python _src/check_figures.py
 ```
 
-`build.py` (Python 3, standard library only) writes the pages (25 at present), sitemap, `robots.txt`, `llms.txt` and favicon into `site/`, draws every chart as inline SVG from the data, and fails on a broken link, a missing `#anchor`, a duplicate id or invalid JSON-LD. `_src/check_figures.py` recomputes every figure the pages print and compares it with the built HTML. `_src/og_card.py` (needs Pillow) draws the social card.
+`_src/fetch_market.py` re-downloads the two market datasets. The 7.6 MB `fx_daily.csv` is ignored by
+git; `python _src/fetch_macro.py` or a direct download from `datasets/exchange-rates` restores it
+before `clean_macro.py` can run.
+
+`build.py` (Python 3, standard library only) writes the pages (27 at present), sitemap, `robots.txt`, `llms.txt` and favicon into `site/`, draws every chart as inline SVG from the data, and fails on a broken link, a missing `#anchor`, a duplicate id or invalid JSON-LD. `_src/check_figures.py` recomputes every figure the pages print and compares it with the built HTML (87 checks). `_src/og_card.py` (needs Pillow) draws the social card.
+
+### Next.js edition
+
+`web/` is a Next.js App Router generator, not part of the deployed root. It reads copies of the two
+cleaned JSON files in `web/data/`, builds with `output: "export"` and `images.unoptimized`, and
+exports to `site/next/`, which is committed so the host needs no build step:
+
+```bash
+cd web
+npm install
+npm run build
+# copy out/ to ../site/next/, then copy favicon.svg into each page folder
+```
+
+Its four pages — Home, Market returns, Gold, Sources & method — use the same numbers as the static
+pages. The favicon is linked relatively on every page. The static home links to it at `next/`.
 
 ## Deploying
 

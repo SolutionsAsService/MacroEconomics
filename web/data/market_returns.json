@@ -1,0 +1,884 @@
+{
+ "source": "Kenneth R. French Data Library, Fama/French 3 Factors (monthly), compiled by datasets/us-market-returns",
+ "licence": "No licence stated in datapackage.json; copyright Eugene F. Fama and Kenneth R. French; published openly by the Kenneth R. French Data Library, which asks to be cited",
+ "source_url": "https://github.com/datasets/us-market-returns",
+ "licence_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+ "annual": [
+  {
+   "year": 1927,
+   "market_return": 32.56,
+   "market_excess_return": 29.44,
+   "risk_free_rate": 3.12,
+   "smb": -3.05,
+   "hml": -3.36
+  },
+  {
+   "year": 1928,
+   "market_return": 39.12,
+   "market_excess_return": 35.56,
+   "risk_free_rate": 3.56,
+   "smb": 3.73,
+   "hml": -5.26
+  },
+  {
+   "year": 1929,
+   "market_return": -14.83,
+   "market_excess_return": -19.58,
+   "risk_free_rate": 4.75,
+   "smb": -30.68,
+   "hml": 11.86
+  },
+  {
+   "year": 1930,
+   "market_return": -28.73,
+   "market_excess_return": -31.14,
+   "risk_free_rate": 2.41,
+   "smb": -5.53,
+   "hml": -11.76
+  },
+  {
+   "year": 1931,
+   "market_return": -43.77,
+   "market_excess_return": -44.84,
+   "risk_free_rate": 1.07,
+   "smb": 3.21,
+   "hml": -13.92
+  },
+  {
+   "year": 1932,
+   "market_return": -8.64,
+   "market_excess_return": -9.6,
+   "risk_free_rate": 0.96,
+   "smb": 5.17,
+   "hml": 11.49
+  },
+  {
+   "year": 1933,
+   "market_return": 56.79,
+   "market_excess_return": 56.49,
+   "risk_free_rate": 0.3,
+   "smb": 44.61,
+   "hml": 31.28
+  },
+  {
+   "year": 1934,
+   "market_return": 3.25,
+   "market_excess_return": 3.09,
+   "risk_free_rate": 0.16,
+   "smb": 25.82,
+   "hml": -27.15
+  },
+  {
+   "year": 1935,
+   "market_return": 45.04,
+   "market_excess_return": 44.87,
+   "risk_free_rate": 0.17,
+   "smb": 10.6,
+   "hml": 10.11
+  },
+  {
+   "year": 1936,
+   "market_return": 32.16,
+   "market_excess_return": 31.98,
+   "risk_free_rate": 0.18,
+   "smb": 18.03,
+   "hml": 34.57
+  },
+  {
+   "year": 1937,
+   "market_return": -34.7,
+   "market_excess_return": -35.01,
+   "risk_free_rate": 0.31,
+   "smb": -14.14,
+   "hml": -3.73
+  },
+  {
+   "year": 1938,
+   "market_return": 28.2,
+   "market_excess_return": 28.22,
+   "risk_free_rate": -0.02,
+   "smb": 9.33,
+   "hml": -11.78
+  },
+  {
+   "year": 1939,
+   "market_return": 2.52,
+   "market_excess_return": 2.5,
+   "risk_free_rate": 0.02,
+   "smb": 5.72,
+   "hml": -18.73
+  },
+  {
+   "year": 1940,
+   "market_return": -7.2,
+   "market_excess_return": -7.2,
+   "risk_free_rate": 0.0,
+   "smb": 1.21,
+   "hml": -1.59
+  },
+  {
+   "year": 1941,
+   "market_return": -10.52,
+   "market_excess_return": -10.58,
+   "risk_free_rate": 0.06,
+   "smb": -3.84,
+   "hml": 11.19
+  },
+  {
+   "year": 1942,
+   "market_return": 16.48,
+   "market_excess_return": 16.21,
+   "risk_free_rate": 0.27,
+   "smb": 4.98,
+   "hml": 19.69
+  },
+  {
+   "year": 1943,
+   "market_return": 28.36,
+   "market_excess_return": 28.01,
+   "risk_free_rate": 0.35,
+   "smb": 33.44,
+   "hml": 38.7
+  },
+  {
+   "year": 1944,
+   "market_return": 21.35,
+   "market_excess_return": 21.02,
+   "risk_free_rate": 0.33,
+   "smb": 18.12,
+   "hml": 16.24
+  },
+  {
+   "year": 1945,
+   "market_return": 38.75,
+   "market_excess_return": 38.42,
+   "risk_free_rate": 0.33,
+   "smb": 25.95,
+   "hml": 11.2
+  },
+  {
+   "year": 1946,
+   "market_return": -6.39,
+   "market_excess_return": -6.74,
+   "risk_free_rate": 0.35,
+   "smb": -3.63,
+   "hml": 3.08
+  },
+  {
+   "year": 1947,
+   "market_return": 3.44,
+   "market_excess_return": 2.94,
+   "risk_free_rate": 0.5,
+   "smb": -6.98,
+   "hml": 9.72
+  },
+  {
+   "year": 1948,
+   "market_return": 1.85,
+   "market_excess_return": 1.04,
+   "risk_free_rate": 0.81,
+   "smb": -9.22,
+   "hml": 3.65
+  },
+  {
+   "year": 1949,
+   "market_return": 20.18,
+   "market_excess_return": 19.08,
+   "risk_free_rate": 1.1,
+   "smb": 3.81,
+   "hml": -4.21
+  },
+  {
+   "year": 1950,
+   "market_return": 30.04,
+   "market_excess_return": 28.84,
+   "risk_free_rate": 1.2,
+   "smb": 0.76,
+   "hml": 27.06
+  },
+  {
+   "year": 1951,
+   "market_return": 20.69,
+   "market_excess_return": 19.2,
+   "risk_free_rate": 1.49,
+   "smb": -5.26,
+   "hml": -6.11
+  },
+  {
+   "year": 1952,
+   "market_return": 13.47,
+   "market_excess_return": 11.81,
+   "risk_free_rate": 1.66,
+   "smb": -6.75,
+   "hml": 3.53
+  },
+  {
+   "year": 1953,
+   "market_return": 0.72,
+   "market_excess_return": -1.1,
+   "risk_free_rate": 1.82,
+   "smb": -1.17,
+   "hml": -7.71
+  },
+  {
+   "year": 1954,
+   "market_return": 50.31,
+   "market_excess_return": 49.45,
+   "risk_free_rate": 0.86,
+   "smb": -2.2,
+   "hml": 26.18
+  },
+  {
+   "year": 1955,
+   "market_return": 25.35,
+   "market_excess_return": 23.78,
+   "risk_free_rate": 1.57,
+   "smb": -6.35,
+   "hml": 5.23
+  },
+  {
+   "year": 1956,
+   "market_return": 8.33,
+   "market_excess_return": 5.87,
+   "risk_free_rate": 2.46,
+   "smb": -0.9,
+   "hml": -2.04
+  },
+  {
+   "year": 1957,
+   "market_return": -10.02,
+   "market_excess_return": -13.16,
+   "risk_free_rate": 3.14,
+   "smb": -2.72,
+   "hml": -6.24
+  },
+  {
+   "year": 1958,
+   "market_return": 44.97,
+   "market_excess_return": 43.43,
+   "risk_free_rate": 1.54,
+   "smb": 14.52,
+   "hml": 13.45
+  },
+  {
+   "year": 1959,
+   "market_return": 12.72,
+   "market_excess_return": 9.77,
+   "risk_free_rate": 2.95,
+   "smb": 5.37,
+   "hml": 1.78
+  },
+  {
+   "year": 1960,
+   "market_return": 1.19,
+   "market_excess_return": -1.47,
+   "risk_free_rate": 2.66,
+   "smb": -3.06,
+   "hml": -4.28
+  },
+  {
+   "year": 1961,
+   "market_return": 26.98,
+   "market_excess_return": 24.85,
+   "risk_free_rate": 2.13,
+   "smb": 1.06,
+   "hml": 5.36
+  },
+  {
+   "year": 1962,
+   "market_return": -10.19,
+   "market_excess_return": -12.92,
+   "risk_free_rate": 2.73,
+   "smb": -7.95,
+   "hml": 8.78
+  },
+  {
+   "year": 1963,
+   "market_return": 20.96,
+   "market_excess_return": 17.84,
+   "risk_free_rate": 3.12,
+   "smb": -6.02,
+   "hml": 15.38
+  },
+  {
+   "year": 1964,
+   "market_return": 16.09,
+   "market_excess_return": 12.55,
+   "risk_free_rate": 3.54,
+   "smb": -1.09,
+   "hml": 9.72
+  },
+  {
+   "year": 1965,
+   "market_return": 14.45,
+   "market_excess_return": 10.52,
+   "risk_free_rate": 3.93,
+   "smb": 21.81,
+   "hml": 7.42
+  },
+  {
+   "year": 1966,
+   "market_return": -8.79,
+   "market_excess_return": -13.55,
+   "risk_free_rate": 4.76,
+   "smb": 2.88,
+   "hml": -1.09
+  },
+  {
+   "year": 1967,
+   "market_return": 28.71,
+   "market_excess_return": 24.5,
+   "risk_free_rate": 4.21,
+   "smb": 50.1,
+   "hml": -8.27
+  },
+  {
+   "year": 1968,
+   "market_return": 14.12,
+   "market_excess_return": 8.91,
+   "risk_free_rate": 5.21,
+   "smb": 24.25,
+   "hml": 18.17
+  },
+  {
+   "year": 1969,
+   "market_return": -10.94,
+   "market_excess_return": -17.52,
+   "risk_free_rate": 6.58,
+   "smb": -13.94,
+   "hml": -10.03
+  },
+  {
+   "year": 1970,
+   "market_return": 0.09,
+   "market_excess_return": -6.43,
+   "risk_free_rate": 6.52,
+   "smb": -11.79,
+   "hml": 21.41
+  },
+  {
+   "year": 1971,
+   "market_return": 16.17,
+   "market_excess_return": 11.78,
+   "risk_free_rate": 4.39,
+   "smb": 5.7,
+   "hml": -10.94
+  },
+  {
+   "year": 1972,
+   "market_return": 16.91,
+   "market_excess_return": 13.07,
+   "risk_free_rate": 3.84,
+   "smb": -12.16,
+   "hml": 1.46
+  },
+  {
+   "year": 1973,
+   "market_return": -19.32,
+   "market_excess_return": -26.25,
+   "risk_free_rate": 6.93,
+   "smb": -23.36,
+   "hml": 17.5
+  },
+  {
+   "year": 1974,
+   "market_return": -27.82,
+   "market_excess_return": -35.82,
+   "risk_free_rate": 8.0,
+   "smb": -0.64,
+   "hml": 9.65
+  },
+  {
+   "year": 1975,
+   "market_return": 38.35,
+   "market_excess_return": 32.55,
+   "risk_free_rate": 5.8,
+   "smb": 14.99,
+   "hml": 9.36
+  },
+  {
+   "year": 1976,
+   "market_return": 26.98,
+   "market_excess_return": 21.9,
+   "risk_free_rate": 5.08,
+   "smb": 14.66,
+   "hml": 24.26
+  },
+  {
+   "year": 1977,
+   "market_return": -3.13,
+   "market_excess_return": -8.25,
+   "risk_free_rate": 5.12,
+   "smb": 22.74,
+   "hml": 7.52
+  },
+  {
+   "year": 1978,
+   "market_return": 8.24,
+   "market_excess_return": 1.06,
+   "risk_free_rate": 7.18,
+   "smb": 14.3,
+   "hml": 0.52
+  },
+  {
+   "year": 1979,
+   "market_return": 23.45,
+   "market_excess_return": 13.07,
+   "risk_free_rate": 10.38,
+   "smb": 20.87,
+   "hml": -2.37
+  },
+  {
+   "year": 1980,
+   "market_return": 33.2,
+   "market_excess_return": 21.96,
+   "risk_free_rate": 11.24,
+   "smb": 5.3,
+   "hml": -24.14
+  },
+  {
+   "year": 1981,
+   "market_return": -3.26,
+   "market_excess_return": -17.97,
+   "risk_free_rate": 14.71,
+   "smb": 6.72,
+   "hml": 24.88
+  },
+  {
+   "year": 1982,
+   "market_return": 21.47,
+   "market_excess_return": 10.93,
+   "risk_free_rate": 10.54,
+   "smb": 8.2,
+   "hml": 12.99
+  },
+  {
+   "year": 1983,
+   "market_return": 22.54,
+   "market_excess_return": 13.74,
+   "risk_free_rate": 8.8,
+   "smb": 13.94,
+   "hml": 20.43
+  },
+  {
+   "year": 1984,
+   "market_return": 3.86,
+   "market_excess_return": -5.99,
+   "risk_free_rate": 9.85,
+   "smb": -8.27,
+   "hml": 18.8
+  },
+  {
+   "year": 1985,
+   "market_return": 32.63,
+   "market_excess_return": 24.91,
+   "risk_free_rate": 7.72,
+   "smb": -0.02,
+   "hml": 0.89
+  },
+  {
+   "year": 1986,
+   "market_return": 16.43,
+   "market_excess_return": 10.27,
+   "risk_free_rate": 6.16,
+   "smb": -9.56,
+   "hml": 9.55
+  },
+  {
+   "year": 1987,
+   "market_return": 1.63,
+   "market_excess_return": -3.84,
+   "risk_free_rate": 5.47,
+   "smb": -10.82,
+   "hml": -1.26
+  },
+  {
+   "year": 1988,
+   "market_return": 17.98,
+   "market_excess_return": 11.63,
+   "risk_free_rate": 6.35,
+   "smb": 5.43,
+   "hml": 14.65
+  },
+  {
+   "year": 1989,
+   "market_return": 28.82,
+   "market_excess_return": 20.45,
+   "risk_free_rate": 8.37,
+   "smb": -12.61,
+   "hml": -4.29
+  },
+  {
+   "year": 1990,
+   "market_return": -6.05,
+   "market_excess_return": -13.86,
+   "risk_free_rate": 7.81,
+   "smb": -13.92,
+   "hml": -10.11
+  },
+  {
+   "year": 1991,
+   "market_return": 34.82,
+   "market_excess_return": 29.22,
+   "risk_free_rate": 5.6,
+   "smb": 16.08,
+   "hml": -14.64
+  },
+  {
+   "year": 1992,
+   "market_return": 9.78,
+   "market_excess_return": 6.27,
+   "risk_free_rate": 3.51,
+   "smb": 7.67,
+   "hml": 24.34
+  },
+  {
+   "year": 1993,
+   "market_return": 11.16,
+   "market_excess_return": 8.26,
+   "risk_free_rate": 2.9,
+   "smb": 6.55,
+   "hml": 17.06
+  },
+  {
+   "year": 1994,
+   "market_return": -0.15,
+   "market_excess_return": -4.05,
+   "risk_free_rate": 3.9,
+   "smb": -0.36,
+   "hml": -0.83
+  },
+  {
+   "year": 1995,
+   "market_return": 36.85,
+   "market_excess_return": 31.25,
+   "risk_free_rate": 5.6,
+   "smb": -9.81,
+   "hml": 5.71
+  },
+  {
+   "year": 1996,
+   "market_return": 21.21,
+   "market_excess_return": 16.0,
+   "risk_free_rate": 5.21,
+   "smb": -4.64,
+   "hml": 8.65
+  },
+  {
+   "year": 1997,
+   "market_return": 31.26,
+   "market_excess_return": 26.0,
+   "risk_free_rate": 5.26,
+   "smb": -7.83,
+   "hml": 18.29
+  },
+  {
+   "year": 1998,
+   "market_return": 24.25,
+   "market_excess_return": 19.39,
+   "risk_free_rate": 4.86,
+   "smb": -24.95,
+   "hml": -10.71
+  },
+  {
+   "year": 1999,
+   "market_return": 25.23,
+   "market_excess_return": 20.55,
+   "risk_free_rate": 4.68,
+   "smb": 13.74,
+   "hml": -28.6
+  },
+  {
+   "year": 2000,
+   "market_return": -11.59,
+   "market_excess_return": -17.48,
+   "risk_free_rate": 5.89,
+   "smb": -4.17,
+   "hml": 45.37
+  },
+  {
+   "year": 2001,
+   "market_return": -11.2,
+   "market_excess_return": -15.03,
+   "risk_free_rate": 3.83,
+   "smb": 17.75,
+   "hml": 19.09
+  },
+  {
+   "year": 2002,
+   "market_return": -21.12,
+   "market_excess_return": -22.77,
+   "risk_free_rate": 1.65,
+   "smb": 3.97,
+   "hml": 8.67
+  },
+  {
+   "year": 2003,
+   "market_return": 31.69,
+   "market_excess_return": 30.67,
+   "risk_free_rate": 1.02,
+   "smb": 26.32,
+   "hml": 4.64
+  },
+  {
+   "year": 2004,
+   "market_return": 11.95,
+   "market_excess_return": 10.75,
+   "risk_free_rate": 1.2,
+   "smb": 4.34,
+   "hml": 7.64
+  },
+  {
+   "year": 2005,
+   "market_return": 6.11,
+   "market_excess_return": 3.13,
+   "risk_free_rate": 2.98,
+   "smb": -2.56,
+   "hml": 9.52
+  },
+  {
+   "year": 2006,
+   "market_return": 15.37,
+   "market_excess_return": 10.57,
+   "risk_free_rate": 4.8,
+   "smb": 0.11,
+   "hml": 11.72
+  },
+  {
+   "year": 2007,
+   "market_return": 5.73,
+   "market_excess_return": 1.07,
+   "risk_free_rate": 4.66,
+   "smb": -7.61,
+   "hml": -16.82
+  },
+  {
+   "year": 2008,
+   "market_return": -36.65,
+   "market_excess_return": -38.25,
+   "risk_free_rate": 1.6,
+   "smb": 2.52,
+   "hml": 1.19
+  },
+  {
+   "year": 2009,
+   "market_return": 28.65,
+   "market_excess_return": 28.55,
+   "risk_free_rate": 0.1,
+   "smb": 8.83,
+   "hml": -8.2
+  },
+  {
+   "year": 2010,
+   "market_return": 17.44,
+   "market_excess_return": 17.32,
+   "risk_free_rate": 0.12,
+   "smb": 13.87,
+   "hml": -5.34
+  },
+  {
+   "year": 2011,
+   "market_return": 0.52,
+   "market_excess_return": 0.48,
+   "risk_free_rate": 0.04,
+   "smb": -5.72,
+   "hml": -8.31
+  },
+  {
+   "year": 2012,
+   "market_return": 16.36,
+   "market_excess_return": 16.3,
+   "risk_free_rate": 0.06,
+   "smb": -1.26,
+   "hml": 10.0
+  },
+  {
+   "year": 2013,
+   "market_return": 35.18,
+   "market_excess_return": 35.16,
+   "risk_free_rate": 0.02,
+   "smb": 7.61,
+   "hml": 2.59
+  },
+  {
+   "year": 2014,
+   "market_return": 11.76,
+   "market_excess_return": 11.74,
+   "risk_free_rate": 0.02,
+   "smb": -7.69,
+   "hml": -1.85
+  },
+  {
+   "year": 2015,
+   "market_return": 0.22,
+   "market_excess_return": 0.2,
+   "risk_free_rate": 0.02,
+   "smb": -3.85,
+   "hml": -9.48
+  },
+  {
+   "year": 2016,
+   "market_return": 13.56,
+   "market_excess_return": 13.36,
+   "risk_free_rate": 0.2,
+   "smb": 6.57,
+   "hml": 22.8
+  },
+  {
+   "year": 2017,
+   "market_return": 22.3,
+   "market_excess_return": 21.5,
+   "risk_free_rate": 0.8,
+   "smb": -5.21,
+   "hml": -13.42
+  },
+  {
+   "year": 2018,
+   "market_return": -5.01,
+   "market_excess_return": -6.82,
+   "risk_free_rate": 1.81,
+   "smb": -3.13,
+   "hml": -9.63
+  },
+  {
+   "year": 2019,
+   "market_return": 30.57,
+   "market_excess_return": 28.43,
+   "risk_free_rate": 2.14,
+   "smb": -6.48,
+   "hml": -10.36
+  },
+  {
+   "year": 2020,
+   "market_return": 24.03,
+   "market_excess_return": 23.59,
+   "risk_free_rate": 0.44,
+   "smb": 13.48,
+   "hml": -46.94
+  },
+  {
+   "year": 2021,
+   "market_return": 23.91,
+   "market_excess_return": 23.87,
+   "risk_free_rate": 0.04,
+   "smb": -3.79,
+   "hml": 25.6
+  },
+  {
+   "year": 2022,
+   "market_return": -19.9,
+   "market_excess_return": -21.32,
+   "risk_free_rate": 1.42,
+   "smb": -6.99,
+   "hml": 25.7
+  },
+  {
+   "year": 2023,
+   "market_return": 26.7,
+   "market_excess_return": 21.75,
+   "risk_free_rate": 4.95,
+   "smb": -3.53,
+   "hml": -13.98
+  },
+  {
+   "year": 2024,
+   "market_return": 25.02,
+   "market_excess_return": 19.76,
+   "risk_free_rate": 5.26,
+   "smb": -11.31,
+   "hml": -8.43
+  },
+  {
+   "year": 2025,
+   "market_return": 17.55,
+   "market_excess_return": 13.3,
+   "risk_free_rate": 4.25,
+   "smb": -10.79,
+   "hml": 8.71
+  }
+ ],
+ "annual_count": 99,
+ "first_year": 1927,
+ "last_year": 2025,
+ "monthly_count": 1203,
+ "first_month": "1926-07",
+ "last_month": "2026-09",
+ "mean_return": 12.193535353535355,
+ "median_return": 16.09,
+ "best": {
+  "year": 1933,
+  "market_return": 56.79,
+  "market_excess_return": 56.49,
+  "risk_free_rate": 0.3,
+  "smb": 44.61,
+  "hml": 31.28
+ },
+ "worst": {
+  "year": 1931,
+  "market_return": -43.77,
+  "market_excess_return": -44.84,
+  "risk_free_rate": 1.07,
+  "smb": 3.21,
+  "hml": -13.92
+ },
+ "positive_years": 75,
+ "negative_years": 24,
+ "growth_of_1": 15986.805063825066,
+ "decades": [
+  {
+   "decade": 1920,
+   "mean": 18.95,
+   "years": 3
+  },
+  {
+   "decade": 1930,
+   "mean": 5.211999999999999,
+   "years": 10
+  },
+  {
+   "decade": 1940,
+   "mean": 10.629999999999999,
+   "years": 10
+  },
+  {
+   "decade": 1950,
+   "mean": 19.658,
+   "years": 10
+  },
+  {
+   "decade": 1960,
+   "mean": 9.258,
+   "years": 10
+  },
+  {
+   "decade": 1970,
+   "mean": 7.992,
+   "years": 10
+  },
+  {
+   "decade": 1980,
+   "mean": 17.53,
+   "years": 10
+  },
+  {
+   "decade": 1990,
+   "mean": 18.836000000000002,
+   "years": 10
+  },
+  {
+   "decade": 2000,
+   "mean": 1.8940000000000001,
+   "years": 10
+  },
+  {
+   "decade": 2010,
+   "mean": 14.290000000000001,
+   "years": 10
+  },
+  {
+   "decade": 2020,
+   "mean": 16.218333333333334,
+   "years": 6
+  }
+ ]
+}

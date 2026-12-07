@@ -221,6 +221,44 @@ chk("rates: 10-year peak", re.search(r"peaked at ([\d.]+)% in (\w{3} \d{4})", rt
 hub = pages("world")
 chk("world hub: indicators listed", len(set(re.findall(r"\b[A-Z]{2}\.[A-Z0-9]{3,4}(?:\.[A-Z0-9]+)+\b", hub))), len(json.load(open(RAWW / "indicators.json"))))
 
+# ---- the two market datasets: recomputed from the raw CSVs, not the cleaned JSON
+def market_raw(name):
+    with (SRC / "raw" / "macro" / name).open(encoding="utf-8", newline="") as f:
+        return [r for r in csv.DictReader(f) if any(v.strip() for v in r.values())]
+
+ma = market_raw("us-market-returns-us-market-returns-annual.csv")
+mm = market_raw("us-market-returns-us-market-returns-monthly.csv")
+mv = [float(r["market_return"]) for r in ma]
+mbest = max(ma, key=lambda r: float(r["market_return"]))
+mworst = min(ma, key=lambda r: float(r["market_return"]))
+mgrowth = 1.0
+for v in mv:
+    mgrowth *= 1 + v / 100
+mr = pages("market-returns")
+chk("market: mean return", re.search(r"The mean annual market return is ([\d.]+)%", mr).group(1), f"{sum(mv) / len(mv):.1f}")
+chk("market: years", re.search(r"across (\d+) years, (\d{4}) to (\d{4})", mr).groups(), (str(len(ma)), ma[0]["year"], ma[-1]["year"]))
+chk("market: best", re.search(r"The best year was ([-\d.]+)% in (\d{4})", mr).groups(), (f"{float(mbest['market_return']):.1f}", mbest["year"]))
+chk("market: worst", re.search(r"the worst was ([-\d.]+)% in (\d{4})", mr).groups(), (f"{float(mworst['market_return']):.1f}", mworst["year"]))
+chk("market: positive years", re.search(r"(\d+) of (\d+) years were positive", mr).groups(), (str(sum(1 for v in mv if v > 0)), str(len(ma))))
+chk("market: compounded dollar", re.search(r"one dollar becomes ([\d,]+) dollars", mr).group(1), f"{mgrowth:,.0f}")
+chk("market: monthly rows", re.search(r"(\d+) monthly rows", mr).group(1), str(len(mm)))
+
+ga = market_raw("gold-prices-annual.csv")
+gm = market_raw("gold-prices-monthly.csv")
+gprice = [float(r["Price"]) for r in ga]
+gchanges = [(ga[i]["Date"], (gprice[i] / gprice[i - 1] - 1) * 100) for i in range(1, len(ga))]
+grise = max(gchanges, key=lambda c: c[1])
+gfall = min(gchanges, key=lambda c: c[1])
+gp = pages("gold")
+chk("gold: annual rows in title", re.search(r"(\d+) years of gold prices", gp).group(1), str(len(ga)))
+chk("gold: first price", re.search(r"\$([\d,.]+) an ounce in (\d{4})", gp).groups(), (f"{gprice[0]:,.2f}", ga[0]["Date"]))
+chk("gold: last price", re.search(r"\$([\d,.]+) in (\d{4}),", gp).groups(), (f"{gprice[-1]:,.2f}", ga[-1]["Date"]))
+chk("gold: multiple", re.search(r"(\d+) times as much in nominal dollars", gp).group(1), f"{gprice[-1] / gprice[0]:.0f}")
+chk("gold: peak", re.search(r"is \$([\d,.]+) in (\d{4})", gp).groups(), (f"{max(gprice):,.2f}", ga[gprice.index(max(gprice))]["Date"]))
+chk("gold: biggest rise", re.search(r"largest one-year rise in the annual series was ([-\d]+)% in (\d{4})", gp).groups(), (f"{grise[1]:.0f}", grise[0]))
+chk("gold: biggest fall", re.search(r"largest fall was ([-\d]+)% in (\d{4})", gp).groups(), (f"{gfall[1]:.0f}", gfall[0]))
+chk("gold: monthly rows", re.search(r"(\d+) monthly rows", gp).group(1), str(len(gm)))
+
 for r in rows:
     print(" | ".join(r))
 bad = sum(r[3] != "match" for r in rows)

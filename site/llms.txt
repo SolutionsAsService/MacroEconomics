@@ -1,6 +1,6 @@
 # MacroEconomics
 
-> Oil, prices, ports and money: the data, with its seams showing. Economics datasets, repaired and charted: oil, prices, ports, the CFA franc, and the wider economy of 216 countries, markets, money, jobs and climate. Data: https://macroeconomics.shadw.app/data/ (code MIT; each source keeps its own licence, listed on the About the data page).
+> Macroeconomic data, sources and methods. Economics datasets, repaired and charted: oil, prices, ports, the CFA franc, and the wider economy of 216 countries, markets, money, jobs and climate. Data: https://macroeconomics.shadw.app/data/ (code MIT; each source keeps its own licence, listed on the About the data page).
 
 - [The Economy in Six Numbers: Oil, Inflation, Ports, the CFA Franc, Funding · MacroEconomics](https://macroeconomics.shadw.app/): Six small economics datasets, repaired and charted with their sources and gaps shown: oil reserves counted three ways, inflation as purchasing power, port rankings, the CFA franc, quadratic funding and crypto strategies.
 - [Oil Reserves and Production: Who Has the Oil and Who Is Counting · MacroEconomics](https://macroeconomics.shadw.app/oil): Proved oil reserves by the US EIA, OPEC and BP side by side for 41 countries, where they disagree and why, and the ten largest producers in September 2023.
@@ -26,3 +26,5 @@
 - [US Interest Rates and House Prices Since 1953 · MacroEconomics](https://macroeconomics.shadw.app/rates): The US 10-year Treasury yield since 1953 against inflation, the real yield, and US house prices since 1975, before and after inflation.
 - [Global Temperature and Sea Level Since 1880 · MacroEconomics](https://macroeconomics.shadw.app/warming): NASA's global temperature anomaly 1880 to 2025, decade averages, and sea level rise since 1880.
 - [More Data: Growth, Trade, Government, Living Standards, Work, Rates and Warming · MacroEconomics](https://macroeconomics.shadw.app/world): 25 World Bank indicators and four open datasets on growth, trade, government finance, living standards, work, interest rates, house prices, temperature and sea level.
+- [US Market Returns since 1927 · MacroEconomics](https://macroeconomics.shadw.app/market-returns): Annual US market returns from 1927 to 2025 from the Kenneth R. French Data Library: 99 years, mean 12.2%, best 1933, worst 1931.
+- [Gold Prices since 1833 · MacroEconomics](https://macroeconomics.shadw.app/gold): Annual gold prices from 1833 to 2025 from the World Bank Pink Sheet and a historical price table, charted with the source and licence stated.

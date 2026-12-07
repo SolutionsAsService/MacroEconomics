@@ -19,7 +19,7 @@ ROOT = SRC.parent
 OUT = ROOT / "site"
 DOMAIN = "https://macroeconomics.shadw.app/"
 NAME = "MacroEconomics"
-TAGLINE = "Oil, prices, ports and money: the data, with its seams showing"
+TAGLINE = "Macroeconomic data, sources and methods"
 e = html.escape
 
 
@@ -34,7 +34,8 @@ NAV_MACRO = [("explorer", "Explorer"), ("economies", "Economies"), ("people", "P
 NAV_WORLD = [("growth", "Growth"), ("trade", "Trade"), ("government", "Government"), ("living", "Living standards"), ("work", "Work"),
              ("rates", "Rates"), ("warming", "Warming")]
 NAV_TOPICS = [("oil", "Oil"), ("inflation", "Inflation"), ("ports", "Ports"), ("cfa-franc", "CFA franc"),
-              ("funding", "Funding public goods"), ("crypto-strategies", "Crypto strategies"), ("world", "More data"), ("data", "About the data")]
+              ("funding", "Funding public goods"), ("crypto-strategies", "Crypto strategies"),
+              ("market-returns", "Market returns"), ("gold", "Gold"), ("world", "More data"), ("data", "About the data")]
 NAV = NAV_MACRO + NAV_WORLD + NAV_TOPICS
 
 
@@ -410,6 +411,7 @@ def page_index():
   {reserves_legend()}
   <p class="source">Proved oil reserves, billions of barrels. Bars: US Energy Information Administration; ticks: OPEC and BP. Ten largest by the EIA count, of {len(OIL["reserves"]["rows"])} countries in the data. The year of each count is not stated in the inherited file. <a href="oil.html">More on oil</a></p>
   <p><a href="data.html">About the data: every source, gap and repair →</a></p>
+  <p><a href="next/">Next.js edition: US market returns and gold prices →</a></p>
 </section>"""
     return layout("index", "The Economy in Six Numbers: Oil, Inflation, Ports, the CFA Franc, Funding · MacroEconomics",
                   "Six small economics datasets, repaired and charted with their sources and gaps shown: oil reserves counted three ways, inflation as purchasing power, port rankings, the CFA franc, quadratic funding and crypto strategies.", body)
@@ -727,13 +729,15 @@ def main():
     WIDER, macro_desc = mp.pop("_wider"), mp.pop("_desc")
     import world_pages
     wp = world_pages.make(sys.modules[__name__])
-    wider_pages = {n: f() for n, f in {**mp, **wp}.items()}
+    import market_pages
+    mkp = market_pages.make(sys.modules[__name__])
+    wider_pages = {n: f() for n, f in {**mp, **wp, **mkp}.items()}
     pages = {"index": page_index(), "oil": page_oil(), "inflation": page_inflation(), "ports": page_ports(),
              "cfa-franc": page_cfa(), "funding": page_funding(), "crypto-strategies": page_crypto(), "data": page_data(), "404": page_404(), **wider_pages}
     for n, s in pages.items():
         (OUT / f"{n}.html").write_text(s, encoding="utf-8")
     (OUT / "data").mkdir(exist_ok=True)
-    for f in ("oil", "inflation", "ports", "cfa_franc", "funding", "repairs", "macro_countries", "macro_markets", "macro_repairs", "macro_world", "macro_world_repairs"):
+    for f in ("oil", "inflation", "ports", "cfa_franc", "funding", "repairs", "macro_countries", "macro_markets", "macro_repairs", "macro_world", "macro_world_repairs", "market_returns", "gold_prices"):
         shutil.copy(SRC / "data" / f"{f}.json", OUT / "data" / f"{f}.json")
     (OUT / "data" / "macro_countries_long.csv").write_text(macro_pages.long_csv(), encoding="utf-8")
     (OUT / "data" / "macro_world_long.csv").write_text(world_pages.long_csv(), encoding="utf-8")
